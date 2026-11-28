@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Captura de Amazon para ComparaMEX</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; color: #222; }
+  code, pre { background: #f4f4f4; padding: 2px 5px; border-radius: 4px; }
+  pre { padding: 12px; overflow: auto; font-size: 12px; }
+  .marcador { display: inline-block; padding: 10px 18px; background: #FF0211; color: #fff; border-radius: 6px; font-weight: 700; text-decoration: none; cursor: grab; }
+  .copiar { padding: 10px 18px; background: #111; color: #fff; border: 0; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  ol li, ul li { margin-bottom: 8px; }
+  .via { border: 1px solid #ddd; border-radius: 8px; padding: 4px 20px 16px; margin-bottom: 24px; }
+  .via h2 { margin-bottom: 4px; }
+  .recomendada { border-color: #FF0211; }
+  .nota { color: #666; font-size: 14px; margin-top: 4px; }
+  table { border-collapse: collapse; font-size: 14px; }
+  td, th { border: 1px solid #ddd; padding: 6px 10px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>Captura de Amazon para ComparaMEX</h1>
+<p>Un marcador que, en cualquier <strong>listado de amazon.com.mx</strong> (resultados de búsqueda, un
+departamento, los más vendidos, los nuevos lanzamientos), saca los productos al JSON que ya entienden
+<code>match_amazon_capture.py</code>, <code>add_amazon_offers.py</code> y <code>add_amazon_standalone.py</code>
+(<code>asin</code>, <code>title</code>, <code>price</code>, <code>photo</code>, <code>url</code>), y que además sabe
+<strong>seguir solo</strong>: pasa a las páginas siguientes, entra a los subdepartamentos y, cuando un listado se
+queda corto porque Amazon lo corta en unas 400 posiciones, lo vuelve a pedir por tramos de precio para
+sacarlo entero.</p>
+
+<div class="via recomendada">
+<h2>Vía 0: la extensión de Chrome (un botón junto a la barra de direcciones)</h2>
+<p class="nota">Es el mismo código que el marcador, con un popup con los botones. Se instala una vez.</p>
+<ol>
+  <li>Descarga la carpeta <code>scripts/extension-amazon/</code> del repo (o el zip <code>extension-amazon.zip</code>) y descomprímela donde quieras.</li>
+  <li>En Chrome abre <code>chrome://extensions</code>, activa <strong>Modo de desarrollador</strong> (arriba a la derecha) y pulsa <strong>Cargar descomprimida</strong> → elige esa carpeta.</li>
+  <li>Fija el icono rojo con la «C» en la barra (icono de pieza de rompecabezas → chincheta).</li>
+  <li>Abre un listado en amazon.com.mx y pulsa el icono: el popup tiene «Capturar esta página», «Páginas siguientes», «Recorrer departamentos», la lista de URLs, «Descargar JSON». Puedes cerrar el popup: el recorrido sigue en la pestaña.</li>
+</ol>
+</div>
+
+<div class="via">
+<h2>Vía 1: pegar el código en la consola</h2>
+<p class="nota">Sin instalar nada. Es el mismo código.</p>
+<ol>
+  <li>Aquí: <button class="copiar" id="copiar">Copiar el código</button> <span id="copiado" class="nota"></span></li>
+  <li>Ve a <strong>amazon.com.mx</strong> y abre el listado que quieras cargar: una búsqueda, o mejor un
+    departamento (menú «Todos» → la categoría) o su página de «Los más vendidos».</li>
+  <li>Abre la consola del navegador: <strong>F12</strong> (o <code>Ctrl+Shift+J</code>; en Mac <code>Cmd+Option+J</code>), pestaña <strong>Console</strong>.</li>
+  <li>Pega con <code>Ctrl+V</code> y pulsa <strong>Enter</strong>.
+    <p class="nota">La primera vez Chrome puede pedir que escribas <code>allow pasting</code> y pulses Enter antes de dejarte pegar. Es una sola vez por navegador.</p>
+  </li>
+  <li>Captura la página que tienes delante y aparece un <strong>panel abajo a la derecha</strong> con lo acumulado
+    y los botones para seguir solo (ver abajo).</li>
+</ol>
+</div>
+
+<div class="via">
+<h2>Vía 2: marcador (un clic, se instala una vez)</h2>
+<ol>
+  <li>Muestra la barra de marcadores: <code>Ctrl+Shift+B</code> (Mac: <code>Cmd+Shift+B</code>).</li>
+  <li><strong>Arrastra</strong> este botón hasta la barra de marcadores — con el ratón presionado, sin soltar por el camino:<br><br>
+    <a class="marcador" id="marcador" href="#">Capturar Amazon → ComparaMEX</a></li>
+  <li>Ve a amazon.com.mx, abre un listado y haz clic en el marcador que acabas de guardar.</li>
+</ol>
+<p class="nota"><strong>Hacer clic en el botón rojo de esta página no sirve</strong>: Chrome bloquea los enlaces
+<code>javascript:</code> abiertos así (sale <code>about:blank#blocked</code>), y aunque se ejecutara leería esta
+página, no Amazon. Hay que arrastrarlo a la barra y pulsarlo ESTANDO en Amazon.</p>
+<p class="nota">Si arrastrar no funciona: clic derecho en la barra de marcadores → «Añadir página», el nombre que
+quieras y, en la URL, pega el código copiado arriba con <code>javascript:</code> escrito delante.</p>
+</div>
+
+<h2>El panel: qué hace cada botón</h2>
+<table>
+<tr><th>Botón</th><th>Qué hace</th></tr>
+<tr><td><strong>Páginas siguientes</strong></td><td>Sigue el listado que tienes abierto hasta la última página (Amazon da unas 7 en los departamentos, hasta 20 en algunas búsquedas). Si el listado se corta en la página 7 con productos de sobra, lo vuelve a pedir por tramos de precio ($0–300, $300–600, … $80,000+) y, si un tramo también se corta, lo parte en dos. Así un departamento de 3,000 productos sale entero, no los 400 primeros.</td></tr>
+<tr><td><strong>Recorrer departamentos</strong></td><td>Lo anterior, más: lee los subdepartamentos del menú de la izquierda y los recorre también, hasta la profundidad que le digas (1 = los hijos directos, 2 = también los nietos). En «Los más vendidos» hace lo mismo con el árbol de categorías de la izquierda.</td></tr>
+<tr><td><strong>Lista de URLs</strong></td><td>Pegas varias URLs de Amazon (separadas por espacios: departamentos, búsquedas, más vendidos) y las recorre todas seguidas, cada una con sus páginas siguientes.</td></tr>
+<tr><td><strong>Pausar / Reanudar</strong></td><td>Para o retoma el recorrido. Lo que ya se capturó no se pierde: está en el navegador (<code>localStorage</code>).</td></tr>
+<tr><td><strong>Descargar JSON</strong></td><td>Baja un archivo <code>amazon-AAAA-MM-DD-N.json</code> con todo lo acumulado. Guárdalo en la carpeta <code>capturas/</code> del repo y córrele <code>python3 scripts/importar_captura_amazon.py capturas/archivo.json</code>: eso filtra lo que ya está en el catálogo, clasifica y da de alta lo nuevo.</td></tr>
+<tr><td><strong>Vaciar</strong></td><td>Borra lo acumulado y la cola, para empezar otra tanda de cero.</td></tr>
+</table>
+
+<h2>Cómo se porta con Amazon</h2>
+<ul>
+  <li>Va <strong>despacio a propósito</strong>: entre 2.5 y 5 segundos por página, al azar, en tu propio navegador y
+    con tu sesión. Cien páginas son unos seis minutos. No abras dos recorridos a la vez en dos pestañas: el panel
+    avisa si ya hay uno andando.</li>
+  <li>Si Amazon pide un <strong>captcha</strong> o responde «Algo falló», el recorrido se detiene solo y el panel lo
+    dice. Abre cualquier página de Amazon en esa pestaña, resuelve lo que pida, y vuelve a ejecutar el marcador:
+    la cola sigue donde iba.</li>
+  <li>Cada producto sale con el departamento donde se encontró (<code>dept</code>, <code>node</code>): el
+    clasificador lo usa como pista cuando el nombre del departamento coincide con una subcategoría del catálogo
+    («Microondas», «Lavavajillas», «Licuadoras»), y así deja de adivinar por el título.</li>
+  <li>Los anuncios patrocinados vienen marcados con <code>"sponsored": true</code>. Un producto sin precio visible
+    sale con <code>"price": null</code> y <code>add_amazon_standalone.py</code> lo salta.</li>
+  <li>Funciona con el HTML que Amazon sirve hoy. Si Amazon cambia su página, el marcador avisa que no encuentra
+    productos en vez de capturar mal.</li>
+</ul>
+
+<h2>El código, para leerlo</h2>
+<pre id="fuente-visible"></pre>
+
+<script id="fuente" type="text/plain"></script>
+<script>
+  // El código es el content script de la extensión, tal cual: una sola
+  // fuente. Se carga de ahí y con él se arma el marcador y el botón de copiar.
+  fetch("extension-amazon/content.js").then((r) => r.text()).then((fuente) => {
+    fuente = fuente.trim();
+    document.getElementById("fuente").textContent = fuente;
+    document.getElementById("fuente-visible").textContent = fuente;
+    document.getElementById("marcador").href = "javascript:" + encodeURIComponent(fuente);
+    document.getElementById("copiar").onclick = () => {
+      const aviso = document.getElementById("copiado");
+      navigator.clipboard.writeText(fuente).then(
+        () => { aviso.textContent = "Copiado. Ahora pégalo en la consola, estando en amazon.com.mx."; },
+        () => { window.prompt("Copia esto a mano:", fuente); }
+      );
+    };
+  }).catch(() => {
+    document.getElementById("fuente-visible").textContent =
+      "No pude cargar extension-amazon/content.js. Abre esta página desde el sitio (comparamex.com/scripts/captura_amazon.html), no desde el disco.";
+  });
+</script>
+</body>
+</html>

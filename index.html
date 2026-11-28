@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComparaMEX — Compara precios entre tiendas de México</title>
+<!-- Antes el título y la descripción prometían "precios actualizados todos
+     los días". El workflow diario (.github/workflows/refresh-precios.yml)
+     sí refresca Mercado Libre, Elektra y cinco tiendas más, pero 3,128
+     productos (Amazon, AliExpress, Alibaba, SharkNinja, Motorola...) no
+     tienen de dónde refrescarse y conservan el precio del día que se
+     cargaron. Prometer "todos los días" para todo el catálogo era falso
+     para ese 4%, así que se quitó de todas partes (también del pie de las
+     páginas estáticas, ver page_shell en scripts/generate_seo_pages.py).
+     Se dice "desde Mercado Libre" y no "en vivo" a secas a propósito: hoy
+     solo esa tienda tiene API en vivo conectada (LIVE_API_CONFIG en
+     js/app.js; el resto está en enabled:false), así que prometer precio en
+     vivo de todas las tiendas sería falso. Si mañana se conecta otra, se
+     amplía la frase acá. -->
+<meta name="description" content="Compara precios entre tiendas mexicanas, con el precio de Mercado Libre consultado al abrir cada ficha.">
+<!-- noai/noimageai: señal informal (no estándar, pero varios rastreadores de
+     IA ya la respetan) de que este contenido no debe usarse para entrenar
+     modelos. index/follow se mantiene para que buscadores normales sí
+     indexen el sitio -- el bloqueo específico de bots de IA por nombre vive
+     en robots.txt (ver build_robots() en scripts/generate_seo_pages.py). -->
+<meta name="robots" content="index, follow, noai, noimageai">
+<!-- Sin canonical, comparamex.com, comparamex.com/ y comparamex.com/index.html
+     eran tres URLs distintas para Google, repartiendo la autoridad de la
+     portada entre las tres. Las páginas SEO ya apuntan acá con la barra
+     final (ver breadcrumb_json_ld en scripts/generate_seo_pages.py). -->
+<link rel="canonical" href="https://comparamex.com/">
+<!-- Open Graph / Twitter: sin esto, pegar el enlace del sitio en WhatsApp,
+     Facebook o X mostraba una tarjeta vacía, que en México es la vía por la
+     que más se comparte un enlace. Las fichas de producto ya las tenían
+     (page_shell en scripts/generate_seo_pages.py); la portada no. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ComparaMEX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="ComparaMEX — Compara precios entre tiendas de México">
+<meta property="og:description" content="Compara precios entre tiendas mexicanas, con el precio de Mercado Libre consultado al abrir cada ficha.">
+<meta property="og:url" content="https://comparamex.com/">
+<meta property="og:image" content="https://comparamex.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ComparaMEX — Compara precios entre tiendas de México">
+<meta name="twitter:description" content="Compara precios entre tiendas mexicanas.">
+<meta name="twitter:image" content="https://comparamex.com/icons/icon-512.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF0211">
+<meta name="verify-admitad" content="43517c81ee" />
+<!-- impact.com pide su etiqueta con value= (no content=): se copia tal cual. -->
+<meta name='impact-site-verification' value='6bd2711e-23e4-4b3b-b960-a238f627a0ce'>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<!-- /favicon.ico: muchos rastreadores (Google incluido) piden esta ruta fija
+     directo, sin fijarse en el <link rel="icon"> de arriba -- sin el archivo,
+     comparamex.com/favicon.ico daba 404 y el resultado de Google mostraba un
+     globo genérico en vez del logo. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="icons/icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- Poppins Bold, la letra del logo, sólo con las letras de los títulos de grupo
+     de la portada (text=): pesa ~3 KB en vez de la familia entera. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap&text=%20%2CDEHMOTabcdeghilmnopqrstuvy%C3%A1%C3%A9%C3%AD%C3%B3">
+<link rel="stylesheet" href="css/style.min.css?v=752537d4">
+<!-- Datos estructurados de la portada. Las ~82 mil páginas de producto ya
+     llevaban Product + BreadcrumbList, pero la portada -- que es la que
+     Google usa para entender QUÉ es el sitio -- no llevaba ninguno.
+     No se declara SearchAction: Google retiró el cuadro de búsqueda de
+     sitelinks, así que solo sería ruido. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://comparamex.com/#organization",
+  "name": "ComparaMEX",
+  "url": "https://comparamex.com/",
+  "logo": "https://comparamex.com/icons/icon-512.png",
+  "description": "Comparador de precios de tiendas en México.",
+  "areaServed": {
+    "@type": "Country",
+    "name": "México"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://comparamex.com/#website",
+  "name": "ComparaMEX",
+  "url": "https://comparamex.com/",
+  "inLanguage": "es-MX",
+  "publisher": { "@id": "https://comparamex.com/#organization" }
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script>
+  // Consent Mode: por defecto TODO denegado hasta que el aviso de cookies
+  // reciba una respuesta -- gtag.js entiende esta señal y no manda datos de
+  // analítica reales mientras esté así (ver initCookieConsent en js/app.js,
+  // que la actualiza a 'granted' si el usuario ya había aceptado antes, o
+  // cuando acepta desde el aviso). Debe declararse ANTES de cargar gtag.js.
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'analytics_storage': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZ0RG4S274"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-NZ0RG4S274');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-top">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" data-nav="home">
+        <img class="brand-icon" src="icons/icon.svg" alt="" width="30" height="30">
+        <span class="brand-mark">Compara<span class="brand-mx">MEX</span></span>
+      </a>
+      <div class="search-container">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Buscar productos: iPhone, TV, laptop..." autocomplete="off">
+          <button id="searchBtn" aria-label="Buscar"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        </div>
+        <div id="searchSuggestions" class="search-suggestions hidden"></div>
+      </div>
+      <nav class="util-nav">
+        <a href="#/" class="home-link"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Inicio</a>
+        <!-- Enlace real (no un #hash) a la página estática de bajadas de
+             precio: es la que más se mueve del sitio y la que un buscador
+             tiene que poder alcanzar desde la portada. -->
+        <a href="/ofertas/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 16.5 9 10.5 13 14 20.5 6"/><polyline points="15.5 6 20.5 6 20.5 11"/></svg> Bajaron de precio</a>
+        <a href="#/favorites"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg> Favoritos</a>
+        <a href="#/account" id="accountNavLink"><span id="accountNavIcon"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><img id="accountNavAvatar" class="account-nav-avatar hidden" alt=""><span id="accountNavLabel">Mi cuenta</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- Aviso de bajada de precio de favoritos/avisos (revisarAlertas en js/app.js). -->
+<div class="alerta-barra hidden" id="alertaBarra" role="status"></div>
+
+<main id="app">
+
+  <!-- Inicio: solo selección de categoría (estilo Kakaku.com: categoría → -->
+  <!-- ranking de productos populares → comparación de precios) -->
+  <section id="viewHome" class="view">
+    <div class="container">
+      <!-- Aviso de ComparaMEX Local para dueños de tiendas: quitado de la
+           portada a pedido del usuario (6-nov-2026), por ahora. La página
+           /tu-tienda/ y la imagen icons/banner-tiendas-locales.jpg siguen ahí;
+           para volver a ponerlo basta un <a class="local-aviso-banner"
+           href="tu-tienda/"> con esa imagen. -->
+      <!-- Inicio en tres columnas, según el boceto del usuario. El orden de
+           la columna izquierda es el del dibujo: las dos entradas al
+           catálogo como pestañas arriba del todo (la marca, que abre las
+           categorías, y "Marcas"), después el botón de ayuda y abajo la
+           lista de rankings del mes. "Más visto" ocupa el ancho de las dos
+           primeras columnas, no el de las tres. -->
+      <div class="home-grid" data-home-tab="precios">
+        <div class="home-most-viewed-band">
+          <div class="home-most-viewed-panel">
+            <div id="homeMostViewed"></div>
+          </div>
+        </div>
+
+
+        <main class="home-col home-col-center">
+          <!-- El marco de color une la pestaña activa de la izquierda con
+               este bloque (borde del mismo color + puente sobre el hueco),
+               como una carpeta con lengüeta. El color lo pone
+               .home-grid[data-home-tab]. -->
+          <div class="home-center-frame" id="homeCenterFrame">
+          <!-- Encabezado del panel: la entrada activa (logo) abre la fila,
+               el texto explica y la otra entrada queda a la derecha. Antes
+               eran dos lengüetas en una columna propia de 120 px. -->
+          <div class="home-elige-row" role="tablist" aria-label="Cómo buscar">
+            <div class="home-buscador" role="presentation">
+              <button type="button" class="home-tab home-tab-marca is-active" role="tab" aria-selected="true" aria-controls="homePanelPrecios" data-tab="precios">
+                <img class="hero-logo" src="icons/logo-comparaprecios.png" alt="Compara precios">
+              </button>
+              <input id="homeCatSearch" type="search" placeholder="Busca una categoría: celulares, herramientas, cocina…" aria-label="Buscar categoría" autocomplete="off">
+              <span class="home-cat-search-count" id="homeCatSearchCount"></span>
+            </div>
+          </div>
+          <!-- La frase de entrada y, a su derecha, la entrada a la guía.
+               El botón estaba al pie de la columna (.home-acciones), debajo
+               de todo el catálogo, donde el visitante que llega no lo ve:
+               se movió aquí, a la línea que se lee primero. -->
+          <div class="home-elige-linea">
+            <h1 class="home-elige" id="homeElige">Elige una categoría para ver los productos más populares y comparar precios entre tiendas.</h1>
+            <!-- «Elige tu pueblo» (antes «¿Dónde estás?») junto a «Cómo utilizar» (pedido del usuario,
+                 23-sep): al pie de la columna, debajo de todo el catálogo,
+                 no se veía. -->
+            <div class="home-elige-botones">
+            <button type="button" class="home-side-btn home-ubicacion-btn" id="homeLocationBtn" title="Elige tu pueblo para ver cuándo llega y cuánto cuesta el envío">
+            <span class="home-side-btn-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12.2A7 7 0 0 0 5 9.3c0 5.6 7 12.2 7 12.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.2" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong id="homeLocationBtnLabel">Elige tu pueblo</strong></span>
+          </button>
+            <button type="button" class="home-como-btn" id="homeComoBtn" aria-expanded="false" aria-controls="guiaModal">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.2 2.3c-.6.2-.9.8-.9 1.4v.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1" fill="currentColor"/></svg>
+              Cómo utilizar
+            </button>
+            </div>
+          </div>
+          <div id="homePanelPrecios" role="tabpanel">
+            <div class="home-category-box">
+              <div id="homeCategoryGrid" class="category-card-grid"></div>
+            </div>
+          </div>
+          </div>
+        </main>
+
+        <!-- Las páginas de ranking mensual (/categoria/<slug>/). Desde la
+             portada es el único enlace que las alcanza; sin él solo
+             colgarían del sitemap. Va debajo del panel central, a lo ancho
+             de las columnas izquierda y central (boceto del usuario,
+             20-sep): cabecera con icono y una fila por categoría. Lo llena
+             renderHomeRankingLinks(). -->
+        <section class="home-rank-mes" id="homeRankingLinks" aria-label="Rankings del mes"></section>
+
+        <aside class="home-col home-col-right">
+          <div class="home-ad-banner">
+            <span class="home-ad-label">Publicidad</span>
+            <!-- admitad.banner: hvb0g5xwrq43517c81ee82ed2bb6aa Whirlpool MX/CO -->
+            <a target="_blank" rel="nofollow" href="https://rzekl.com/g/hvb0g5xwrq43517c81ee82ed2bb6aa/?i=4"><img width="300" height="250" border="0" src="https://ad.admitad.com/b/hvb0g5xwrq43517c81ee82ed2bb6aa/" alt="Whirlpool MX/CO"/></a>
+            <!-- /admitad.banner -->
+          </div>
+          <div id="homeRankings" class="home-rankings"></div>
+          <!-- Top 10 de categorías por calificaciones reales. Lo llena
+               renderHomeCatRanking(); el ancho de cada barra sale del mismo
+               número, para que el orden se lea sin comparar cifras. -->
+          <nav class="home-cat-rank" id="homeCatRanking" aria-label="Categorías más populares"></nav>
+        </aside>
+      </div>
+
+      <!-- Lo último que se miró EN ESTE navegador (localStorage, sin cuenta
+           ni backend), en una tira horizontal -- a pedido del usuario, con
+           el ejemplo de "もう一度購入" de Rakuten. No se confunde con
+           "Visto recientemente" de más abajo, que viene de la cuenta en
+           Firestore y solo existe con sesión iniciada. Arranca oculta: se
+           revela desde renderHomeRecent() cuando hay algo que mostrar. -->
+      <div id="homeRecentBlock" class="home-recent hidden">
+        <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Lo último que viste en este navegador</h2>
+        <div id="homeRecentStrip" class="recent-strip"></div>
+      </div>
+
+      <!-- Historial y recomendaciones de la cuenta (Firestore): solo se
+           muestra con sesión iniciada y una vez que hay datos que mostrar
+           -- ver renderHomeAccountSections en js/app.js. -->
+      <div id="homeAccountSections" class="home-account-sections hidden">
+        <div class="home-account-block" id="homeHistoryBlock">
+          <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Visto recientemente</h2>
+          <p class="nota-lag">Los precios se toman de cada tienda y pueden llevar algunas horas de retraso.</p>
+          <div id="homeHistoryList" class="product-list"></div>
+        </div>
+        <div class="home-account-block hidden" id="homeRecommendedBlock">
+          <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.5 3 1.9 4.4 4.9 4.9-3 .5-4.4 1.9-4.9 4.9-.5-3-1.9-4.4-4.9-4.9 3-.5 4.4-1.9 4.9-4.9Z" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round"/><path d="M18.5 14c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/></svg> Recomendado para ti</h2>
+          <p class="nota-lag">Los precios se toman de cada tienda y pueden llevar algunas horas de retraso.</p>
+          <div id="homeRecommendedList" class="product-list"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Resultados: búsqueda o categoría -->
+  <section id="viewList" class="view hidden">
+    <div class="container">
+      <nav class="breadcrumb" id="listBreadcrumb"></nav>
+      <div class="list-layout">
+        <aside class="filters" id="filtersPanel">
+          <h2 id="filtersPanelHead"><span class="filters-head-text">Filtros<span class="filters-hint" id="filtersHint"></span></span> <span class="filters-panel-toggle">▾</span></h2>
+          <!-- Categoría es el único grupo que arranca ABIERTO (sin "collapsed"),
+               a pedido del usuario: es el filtro que más se usa y el que da
+               contexto de dónde está parado el visitante. El resto sigue
+               cerrado para que el panel no sea una pared de opciones. -->
+          <div class="filter-group filter-group-collapsible filter-group-category">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Categoría</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Empieza por acá: elige una categoría y después el tipo dentro de ella.</span></h3>
+            <input type="text" id="filterCategorySearch" class="filter-search" placeholder="Buscar categoría..." autocomplete="off">
+            <div id="filterCategory" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Precio</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Ajusta el rango de precio mínimo y máximo.</span></h3>
+            <div class="price-range-slider">
+              <div class="price-range-track"></div>
+              <div class="price-range-fill" id="priceRangeFill"></div>
+              <input type="range" id="priceRangeMin" class="price-range-input price-range-input-min">
+              <input type="range" id="priceRangeMax" class="price-range-input price-range-input-max">
+            </div>
+            <div class="price-range-inputs">
+              <label class="price-range-field"><span>$</span><input type="number" id="priceNumMin" inputmode="numeric" min="0" placeholder="Mín"></label>
+              <span class="price-range-sep">–</span>
+              <label class="price-range-field"><span>$</span><input type="number" id="priceNumMax" inputmode="numeric" min="0" placeholder="Máx"></label>
+            </div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Marca</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Muestra solo las marcas que selecciones.</span></h3>
+            <input type="text" id="filterBrandSearch" class="filter-search" placeholder="Buscar marca..." autocomplete="off">
+            <div id="filterBrand" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Calificación</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por calificación mínima de otros usuarios.</span></h3>
+            <div id="filterRating" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Condición</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Elige entre productos nuevos o reacondicionados.</span></h3>
+            <div id="filterCondition" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterMagsafeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">MagSafe</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra accesorios compatibles con carga MagSafe.</span></h3>
+            <div id="filterMagsafe" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterSizeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tamaño</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Muestra solo los tamaños o tallas que elijas.</span></h3>
+            <div id="filterSize" class="filter-options"></div>
+          </div>
+          <!-- Filtros de especificaciones (Celulares/Laptops/Tabletas): cada
+               grupo se muestra u oculta según la categoría activa, igual que
+               MagSafe/Tamaño arriba -- ver renderFilterSpec() en app.js, que
+               los dibuja todos a partir de SPEC_FACETS en vez de tener una
+               función renderFilterX() a mano por cada uno. -->
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterBedSizeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Medida de cama</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por individual, matrimonial, queen o king.</span></h3>
+            <div id="filterBedSize" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterPlatformGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Consola</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por la consola a la que pertenece el juego.</span></h3>
+            <div id="filterPlatform" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterWashKgGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Capacidad de carga</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por los kilos de ropa que lava de una vez.</span></h3>
+            <div id="filterWashKg" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterFridgeFtGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Capacidad</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por los pies cúbicos del refrigerador.</span></h3>
+            <div id="filterFridgeFt" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterChargerWGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Potencia</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Watts que entrega el cargador.</span></h3>
+            <div id="filterChargerW" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterAgeRatingGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Edad recomendada</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Clasificación por edad del juego.</span></h3>
+            <div id="filterAgeRating" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterRimSizeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Medida de rin</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Rodada de la llanta (R14, R16, R17...).</span></h3>
+            <div id="filterRimSize" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterWheelSizeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Rodada</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Medida de la rueda de la bicicleta.</span></h3>
+            <div id="filterWheelSize" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterFuelGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Funciona con</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Gas LP, gas natural o electricidad.</span></h3>
+            <div id="filterFuel" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterBurnersGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Número de quemadores</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Cuántos quemadores trae la estufa.</span></h3>
+            <div id="filterBurners" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterGenderGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Para quién</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Hombre, mujer o unisex.</span></h3>
+            <div id="filterGender" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterToolTypeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tipo de herramienta</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Manuales, eléctricas, de medición y más.</span></h3>
+            <div id="filterToolType" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterFirmnessGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Firmeza</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Qué tan firme es el colchón.</span></h3>
+            <div id="filterFirmness" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterFanTypeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tipo de ventilador</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">De techo, de piso, torre o personal.</span></h3>
+            <div id="filterFanType" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterSpeakerCountGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Número de bocinas</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Cuántas bocinas trae el equipo.</span></h3>
+            <div id="filterSpeakerCount" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterCompatModelGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Compatible con</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Modelo de moto o vehículo al que le queda la refacción.</span></h3>
+            <div id="filterCompatModel" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterCompatYearGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Año del modelo</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Años en los que ese modelo la lleva.</span></h3>
+            <div id="filterCompatYear" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterDriveCapacityGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Capacidad</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por lo que guarda la unidad.</span></h3>
+            <div id="filterDriveCapacity" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterAcBtuGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Capacidad de enfriamiento</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por los BTU del aire acondicionado.</span></h3>
+            <div id="filterAcBtu" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterFanInGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Medida del aspa</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por las pulgadas del ventilador.</span></h3>
+            <div id="filterFanIn" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterRamGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Memoria RAM</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por la memoria RAM del equipo.</span></h3>
+            <div id="filterRam" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterStorageGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Almacenamiento</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por la capacidad de almacenamiento.</span></h3>
+            <div id="filterStorage" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterStorageTypeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tipo de almacenamiento</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">SSD, eMMC o disco duro tradicional.</span></h3>
+            <div id="filterStorageType" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterScreenGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tamaño de pantalla</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Filtra por el tamaño de la pantalla en pulgadas.</span></h3>
+            <div id="filterScreen" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterRefreshGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Frecuencia de actualización</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Tasa de refresco de la pantalla, en Hz.</span></h3>
+            <div id="filterRefresh" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterResolutionGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Resolución</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Resolución de pantalla (FHD, QHD, 4K, etc.).</span></h3>
+            <div id="filterResolution" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterPanelTypeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tipo de panel</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">IPS, VA, TN u OLED.</span></h3>
+            <div id="filterPanelType" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterCurvedGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Curvatura</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Pantalla curva.</span></h3>
+            <div id="filterCurved" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterNetworkGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Red móvil</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Compatibilidad con red 4G o 5G.</span></h3>
+            <div id="filterNetwork" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterChipsetGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Chipset</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Familia del procesador (Snapdragon, Dimensity, Apple, etc.).</span></h3>
+            <div id="filterChipset" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterModelGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Modelo</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Modelo del teléfono (iPhone, Galaxy, Redmi, POCO, etc.).</span></h3>
+            <div id="filterModel" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterCpuGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Procesador</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Familia del procesador (Intel Core i5, AMD Ryzen 7, Apple M, etc.).</span></h3>
+            <div id="filterCpu" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterGpuGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tarjeta gráfica</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">GPU dedicada o integrada.</span></h3>
+            <div id="filterGpu" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterOsGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Sistema operativo</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Windows, macOS, ChromeOS o Linux.</span></h3>
+            <div id="filterOs" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterCameraGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Cámara principal</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Resolución de la cámara principal, en MP.</span></h3>
+            <div id="filterCamera" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterBatteryGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Batería</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Capacidad de la batería, en mAh.</span></h3>
+            <div id="filterBattery" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterPowerWGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Potencia</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Potencia declarada por la tienda, en watts.</span></h3>
+            <div id="filterPowerW" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterLitersGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Capacidad</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Capacidad declarada, en litros.</span></h3>
+            <div id="filterLiters" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterCupsGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tazas</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Tazas que prepara por ciclo, según la tienda.</span></h3>
+            <div id="filterCups" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterServicesGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Servicios</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Servicios o lugares que cubre, según la tienda.</span></h3>
+            <div id="filterServices" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterBatteryHGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Duración de la batería</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Horas de uso declaradas por la tienda.</span></h3>
+            <div id="filterBatteryH" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterHoodCmGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Ancho de la campana</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Ancho de la campana, en centímetros.</span></h3>
+            <div id="filterHoodCm" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterHeaterTypeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tipo de calentador</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Tipo de calentador según la tienda.</span></h3>
+            <div id="filterHeaterType" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterChairTypeGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Tipo de silla</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Tipo de silla según el nombre del producto.</span></h3>
+            <div id="filterChairType" class="filter-options"></div>
+          </div>
+          <div class="filter-group filter-group-collapsible collapsed hidden" id="filterMultifunctionGroup">
+            <h3><span class="filter-group-title-row"><span class="filter-group-title">Funciones</span><span class="filter-group-toggle">▾</span></span><span class="filter-group-desc">Si escanea y copia o solo imprime, según la tienda.</span></h3>
+            <div id="filterMultifunction" class="filter-options"></div>
+          </div>
+        </aside>
+        <div class="list-main">
+          <div class="list-head">
+            <h1 id="listTitle">Productos</h1>
+            <!-- "También se incluyen resultados de ..." cuando la búsqueda se
+                 amplió con sinónimos o con el singular/plural. Lo llena
+                 renderSearchNote() en js/app.js. -->
+            <p class="search-note hidden" id="searchNote"></p>
+          </div>
+          <!-- Compara calidad: dos filas de tres tarjetas (nivel y tamaño) que
+               resuelven de un clic la pregunta con la que llega casi todo el
+               mundo ("¿cuál me alcanza para lo que hago?"), y abajo el acceso
+               al detalle completo de especificaciones de siempre. Las tarjetas
+               las llena renderQualityPicker() en js/app.js. -->
+          <!-- Paso previo del recorrido: si la categoría elegida tiene tipos
+               adentro, se ofrecen PRIMERO esos tipos. Ver renderSubcatPicker()
+               en js/app.js. -->
+          <section id="subcatPicker" class="subcat-picker hidden">
+            <div class="subcat-head">
+              <span class="subcat-title">¿Qué tipo buscas?</span>
+              <span class="subcat-sub">Elige uno para afinar la lista, o sigue viendo todos.</span>
+              <button type="button" class="quality-multi" id="subcatMultiToggle" aria-pressed="true"
+                title="Con la selección múltiple activada puedes marcar varios tipos a la vez y ver los productos de todos ellos."><span class="quality-multi-box">✓</span>Varios a la vez</button>
+              <span class="subcat-optional">No es obligatorio: abajo está la lista completa</span>
+            </div>
+            <div id="subcatGrid" class="subcat-grid"></div>
+          </section>
+
+          <section id="qualityPicker" class="quality-picker hidden">
+            <div class="quality-head">
+              <img class="quality-logo" src="icons/logo-comparacalidad.png" alt="Compara calidad">
+              <span class="quality-sub" id="qualitySub"></span>
+              <span class="quality-hint">Entre más afines (tipo, nivel, tamaño), más precisa es la lista: quedan fuera los accesorios y lo que no es de ese tipo.</span>
+            </div>
+            <div id="qualityRows"></div>
+            <button type="button" id="specsBannerLink" class="quality-more">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="14" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span id="qualityMoreText">Más detalle</span>
+              <span class="quality-more-arrow">›</span>
+            </button>
+          </section>
+          <!-- Orden de la lista. Era un <select> arrinconado en el encabezado,
+               al lado del título: había que abrirlo para saber siquiera qué
+               opciones existían. Acá, pegado a la lista que ordena y con las
+               cinco opciones a la vista, se ve de un golpe cómo está ordenado
+               y se cambia con un clic. El estado activo lo marca
+               renderSortBar() en js/app.js. -->
+          <div class="sort-bar" id="sortBar" role="group" aria-label="Ordenar la lista">
+            <div class="sort-bar-options">
+              <button type="button" class="sort-opt" data-sort="popularity">Popularidad</button>
+              <button type="button" class="sort-opt" data-sort="relevance">Relevancia</button>
+              <button type="button" class="sort-opt" data-sort="price_asc">Más baratos</button>
+              <button type="button" class="sort-opt" data-sort="price_desc">Más caros</button>
+              <button type="button" class="sort-opt" data-sort="rating_desc">Mejor calificados</button>
+            </div>
+            <!-- "Incluir envío" vivía en el encabezado, al lado del título.
+                 Es una opción sobre CÓMO se muestran los precios de la
+                 lista, igual que el orden, así que va en la misma barra y
+                 pegada a la lista que modifica. -->
+            <div class="sort-bar-ship">
+              <label class="ship-toggle" id="shipToggleLabel" title="Suma el costo de envío al precio mostrado en todo el sitio: monto real cuando se conoce (o envío gratis confirmado), y una tarifa de referencia estimada (marcada como “estimado”) cuando la tienda no expone el costo exacto.">
+                <input type="checkbox" id="shipToggle"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Incluir envío
+              </label>
+              <span class="shipping-estimate-note hidden" id="shipEstimateHint" title="Monto real cuando la tienda lo expone; tarifa de referencia estimada cuando no."></span>
+            </div>
+          </div>
+          <p class="nota-lag">Los precios se toman de cada tienda y pueden llevar algunas horas de retraso.</p>
+          <div id="productList" class="product-list"></div>
+          <nav id="pagination" class="pagination"></nav>
+
+          <div id="liveSearchSection" class="live-search-section hidden">
+            <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="12" x2="21" y2="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Más resultados en vivo de Mercado Libre</h2>
+            <p class="muted small">Estos no son parte del catálogo de ComparaMEX: llevan directo al anuncio real en Mercado Libre.</p>
+            <div id="liveSearchResults" class="product-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ficha de producto -->
+  <section id="viewDetail" class="view hidden">
+    <div class="container">
+      <div class="detail-crumb-row">
+        <nav class="breadcrumb" id="detailBreadcrumb"></nav>
+        <!-- Aviso de categoría equivocada (reportes-categoria en Firestore). -->
+        <button type="button" class="cat-report-btn" id="catReportBtn">¿Está en la categoría equivocada?</button>
+      </div>
+      <div id="catReport" class="cat-report hidden" role="region" aria-label="Avisar categoría equivocada"></div>
+
+      <div class="panel detail-hero-panel">
+        <div class="detail-head">
+          <div class="detail-icon" id="detailIcon"></div>
+          <div class="detail-headinfo">
+            <p class="muted small" id="detailBrand"></p>
+            <h1 id="detailName"></h1>
+            <div class="detail-rating" id="detailRating"></div>
+            <div class="detail-colors" id="detailColors"></div>
+            <!-- Botones para ver solo un color (ver colorFilterButtons en
+                 js/app.js). Van acá y también junto a las pestañas de orden
+                 de la tabla de precios. -->
+            <div class="color-filter hidden" id="detailColorFilter"></div>
+            <p class="detail-fromprice" id="detailFromPrice"></p>
+            <!-- Dos acciones sobre ESTE producto, una al lado de la otra:
+                 - Comparar: lo agrega a la comparación de specs. Existía
+                   solo en las filas de la lista, así que quien llegaba a la
+                   ficha desde una búsqueda o un enlace no tenía cómo
+                   compararlo con nada. Lo llena renderDetailCompare().
+                 - Favorito: se había quitado de la ficha para dejar lugar a
+                   los botones de sección; el usuario lo volvió a pedir
+                   (captura marcando el hueco junto al título), así que va
+                   aquí como pastilla, sin desplazar los botones de sección.
+                   Lo llena renderDetailFav(). -->
+            <div class="detail-actions">
+              <button type="button" class="detail-compare" id="detailCompareBtn"></button>
+              <button type="button" class="detail-fav" id="detailFavBtn"></button>
+            </div>
+            <!-- Aviso de precio (renderDetailAlerta): se guarda en este navegador
+                 y en la cuenta si hay sesión; se revisa al abrir el sitio. -->
+            <div class="detail-alerta" id="detailAlerta"></div>
+          </div>
+          <!-- Botones que bajan a cada sección. Se arma en JS
+               (renderDetailQuickNav) porque el desplazamiento tiene que
+               descontar la altura real del topbar sticky, que cambia según
+               el dispositivo y si el menú de categorías ocupa una o dos
+               líneas. -->
+          <nav class="detail-quicknav" id="detailQuickNav"></nav>
+        </div>
+        <div class="detail-top-offers" id="detailTopOffers"></div>
+      </div>
+
+      <div class="panel compare-panel detail-anchor-target" id="comparePanel">
+        <div class="compare-panel-head">
+          <h2>Comparación de precios</h2>
+        </div>
+        <p class="nota-lag">Los precios se toman de cada tienda y pueden llevar algunas horas de retraso.</p>
+        <div class="sort-tabs-row">
+          <div class="sort-tabs" id="sortTabs"></div>
+          <div class="color-filter hidden" id="offerColorFilter"></div>
+          <div class="color-filter store-filter hidden" id="offerStoreFilter" aria-label="Filtrar por tienda"></div>
+        </div>
+
+        <!-- Antes esto era dos tablas separadas ("verificados" vs
+             "referencia", partidas por el banner de envío de abajo) según un
+             flag interno (verified) que no significa lo que parece: Mercado
+             Libre lo trae en true desde que se importa y todas las demás
+             tiendas -- Amazon incluida -- en false, así que cualquier oferta
+             de Amazon terminaba en una segunda tabla, separada de la de
+             Mercado Libre por el banner de envío, y se leía como si no
+             estuviera en la comparación. Una sola tabla, todas las tiendas
+             juntas y ordenadas por precio. -->
+        <div class="offer-group" id="offerGroup">
+          <!-- Aviso de que la tabla está mostrando solo las ofertas
+               marcadas. Lo controla applyOfferCompare() en js/app.js. -->
+          <div class="offer-compare-note hidden">
+            <span class="offer-compare-count"></span>
+            <button type="button" class="link-btn offer-compare-clear">Ver todas</button>
+          </div>
+          <!-- Búsqueda del producto en Amazon, sin precio (ver pintarBusquedaAmazon en js/app.js).
+               Va arriba de la tabla para que no se pierda debajo de los vendedores. -->
+          <div class="amazon-busqueda hidden" id="amazonBusqueda"></div>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Vendedor</th>
+                  <th>Precio</th>
+                  <th>Envío</th>
+                  <th>Disponibilidad</th>
+                  <th>Puntos</th>
+                  <th>Calificación</th>
+                  <th></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="offerRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- "Mostrando N de M vendedores": la tabla trae hasta 8 vendedores
+             por publicación, pero el encabezado cuenta todos los que hay. Sin
+             esta línea las dos cifras se contradicen a la vista. -->
+        <p class="offer-table-note hidden" id="offerTableNote"></p>
+
+        <div class="delivery-banner detail-anchor-target" id="deliveryBanner">
+          <div class="delivery-banner-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3 6.7v13L9 17l6 2.7 6-2.2v-13L15 7l-6-2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="9" y1="4.5" x2="9" y2="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="7" x2="15" y2="19.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="delivery-banner-text">
+            <strong id="deliveryBannerTitle">¿Cuándo llega a tu casa?</strong>
+            <span id="deliveryBannerSubtitle">Elige tu municipio y compara el tiempo de entrega de cada tienda.</span>
+          </div>
+          <button class="location-btn" id="locationBtn">
+            <span class="location-btn-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12.2A7 7 0 0 0 5 9.3c0 5.6 7 12.2 7 12.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.2" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span id="locationBtnLabel">Elegir mi ubicación</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Evolución del precio. Se llena desde data/hist/<slug>-<n>.json
+           (ver renderPriceHistory en js/app.js), que se pide aparte y solo
+           al abrir una ficha: el listado no lo necesita. Arranca oculto
+           porque un producto cuyo precio todavía no se movió no tiene nada
+           que mostrar. -->
+      <div class="panel detail-anchor-target hidden" id="historyPanel">
+        <h2>Evolución del precio más bajo</h2>
+        <div id="historyBody"></div>
+      </div>
+
+      <div class="panel detail-anchor-target" id="specsPanel">
+        <h2>Especificaciones</h2>
+        <p class="spec-sparse-note hidden" id="specSparseNote"></p>
+        <table class="spec-table" id="specTable"></table>
+      </div>
+
+      <!-- Solo se muestra cuando el producto viene de AliExpress/Alibaba/
+           SUNSKY/Geekbuying -- ver renderShippingWidgetForProduct() en
+           js/app.js. El catálogo no trae el peso/medidas reales de estas
+           tiendas, así que los campos arrancan con un estimado automático
+           según la categoría del producto (CATEGORY_SHIPPING_DEFAULTS) en
+           vez de vacíos -- el comprador los ajusta si conoce el dato real. -->
+      <div class="panel hidden" id="detailShippingPanel">
+        <h2>Estimación de envío internacional</h2>
+        <p class="muted small" id="detailShippingIntro"></p>
+        <form class="shipping-calc-form shipping-calc-form-compact">
+          <div class="shipping-calc-row">
+            <label>Peso (kg)
+              <input type="number" id="detailShipWeightInput" min="0" step="0.01" inputmode="decimal" placeholder="0.50">
+            </label>
+            <label>Largo (cm)
+              <input type="number" id="detailShipLengthInput" min="0" step="0.1" inputmode="decimal" placeholder="20">
+            </label>
+            <label>Ancho (cm)
+              <input type="number" id="detailShipWidthInput" min="0" step="0.1" inputmode="decimal" placeholder="15">
+            </label>
+            <label>Alto (cm)
+              <input type="number" id="detailShipHeightInput" min="0" step="0.1" inputmode="decimal" placeholder="10">
+            </label>
+          </div>
+        </form>
+        <div id="detailShippingResults" class="shipping-calc-results"></div>
+        <p class="muted small"><a href="#/envio" id="detailShippingCalcLink">Abrir calculadora completa (todas las plataformas) →</a></p>
+      </div>
+
+      <div class="panel detail-anchor-target" id="reviewsPanel">
+        <h2>Opiniones de compradores <span class="muted small" id="reviewCount"></span></h2>
+        <div id="reviewList" class="review-list"></div>
+        <div id="reviewNudge"></div>
+
+        <form id="reviewForm" class="review-form">
+          <h3>Escribe tu reseña</h3>
+          <p class="muted small" id="reviewFormIntro">Se guarda solo en este navegador (demo sin servidor, no la verán otros usuarios).</p>
+          <div class="review-form-row">
+            <label id="reviewAuthorField">Tu nombre
+              <input type="text" id="reviewAuthor" maxlength="40">
+            </label>
+            <label>Calificación
+              <select id="reviewRating">
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+              </select>
+            </label>
+          </div>
+          <label>Comentario
+            <textarea id="reviewComment" required maxlength="300" rows="3"></textarea>
+          </label>
+          <p id="reviewFormError" class="account-auth-error hidden"></p>
+          <!-- Aviso fijo, no depende de si hay sesión: quien escribe tiene
+               que saber ANTES de escribir que lo publicado lo lee
+               cualquiera. Va pegado al botón, que es lo último que se mira
+               antes de enviar. -->
+          <p class="review-public-note">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l8.5 15.3H3.5L12 3.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>
+            <span>Las reseñas publicadas son <strong>públicas</strong>: cualquier visitante del sitio puede leerlas, junto con el nombre con el que las firmas. No escribas datos personales ni de contacto.</span>
+          </p>
+          <button type="submit" class="buy-btn">Publicar reseña</button>
+        </form>
+        <div id="reviewFormSuccess" class="review-form-success hidden">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M8 12.3l2.6 2.6L16.3 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>¡Gracias por tu reseña! Ya se publicó.</p>
+          <button type="button" class="link-btn" id="reviewFormWriteAnother">Escribir otra reseña</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Favoritos -->
+  <!-- Comparación de especificaciones lado a lado. Se llega desde la barra
+       flotante que aparece al marcar "Comparar" en la lista (ver
+       renderCompareBar / renderCompare en js/app.js). -->
+  <section id="viewCompare" class="view hidden">
+    <div class="container">
+      <div class="page-band">
+        <nav class="breadcrumb"><a href="#/">Inicio</a> &gt; Comparar</nav>
+        <h1>Comparar especificaciones</h1>
+        <p class="muted" id="compareIntro"></p>
+      </div>
+      <div id="compareBody"></div>
+    </div>
+  </section>
+
+  <section id="viewFavorites" class="view hidden">
+    <div class="container">
+      <div class="page-band">
+        <nav class="breadcrumb"><a href="#/">Inicio</a> &gt; Favoritos</nav>
+        <h1>Tus favoritos</h1>
+        <p class="muted small">Guardados solo en este navegador.</p>
+      </div>
+      <p class="nota-lag">Los precios se toman de cada tienda y pueden llevar algunas horas de retraso.</p>
+      <div id="favoritesAlertas"></div>
+      <div id="favoritesList" class="product-list"></div>
+    </div>
+  </section>
+
+  <!-- Mi cuenta -->
+  <section id="viewAccount" class="view hidden">
+    <div class="container">
+      <div class="page-band">
+        <nav class="breadcrumb"><a href="#/">Inicio</a> &gt; Mi cuenta</nav>
+        <h1>Mi cuenta</h1>
+        <p class="muted small" id="accountIntro">Inicia sesión para guardar tu perfil, favoritos y reseñas.</p>
+      </div>
+
+      <div class="panel" id="accountLoginPanel">
+        <h2>Iniciar sesión</h2>
+        <button type="button" class="google-signin-btn" id="googleSignInBtn">
+          <svg class="google-icon" viewBox="0 0 18 18" aria-hidden="true">
+            <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z"/>
+            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.98v2.33A9 9 0 0 0 9 18z"/>
+            <path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.67 9c0-.59.1-1.17.28-1.7V4.97H.98A9 9 0 0 0 0 9c0 1.45.35 2.83.98 4.03l2.97-2.33z"/>
+            <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .98 4.97l2.97 2.33C4.66 5.17 6.65 3.58 9 3.58z"/>
+          </svg>
+          Continuar con Google
+        </button>
+        <div class="account-divider"><span>o</span></div>
+        <form id="emailAuthForm" class="review-form">
+          <label>Correo
+            <input type="email" id="authEmail" placeholder="tu@correo.com" autocomplete="email" required>
+          </label>
+          <label>Contraseña
+            <input type="password" id="authPassword" placeholder="••••••••" autocomplete="current-password" required>
+          </label>
+          <div class="account-auth-actions">
+            <button type="submit" class="buy-btn" id="signInBtn">Iniciar sesión</button>
+            <button type="button" class="buy-btn buy-btn--outline" id="signUpBtn">Crear cuenta</button>
+          </div>
+        </form>
+        <a href="#" id="forgotPasswordLink" class="link-btn">¿Olvidaste tu contraseña?</a>
+        <p id="authError" class="account-auth-error hidden"></p>
+      </div>
+
+      <div class="panel">
+        <h2 id="profilePanelTitle">Perfil local</h2>
+        <div class="account-profile-head hidden" id="accountSignedInHead">
+          <img id="accountAvatar" class="account-avatar" alt="">
+          <div>
+            <p id="accountEmail" class="muted small"></p>
+            <button type="button" class="link-btn" id="signOutBtn">Cerrar sesión</button>
+          </div>
+        </div>
+        <p class="muted small" id="profilePanelDesc">No hay servidor ni inicio de sesión real: este nombre se guarda solo en tu navegador y se usa para firmar las reseñas que escribas.</p>
+        <form id="profileForm" class="review-form">
+          <label>Nombre para mostrar
+            <input type="text" id="profileName" maxlength="40" placeholder="Tu nombre">
+          </label>
+          <button type="submit" class="buy-btn">Guardar</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Resumen</h2>
+        <p id="accountSummary" class="muted small"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculadora de envío: estima el costo de envío internacional de
+       AliExpress/Alibaba/SUNSKY/Geekbuying a México a partir del peso y las
+       medidas del paquete (peso volumétrico), ya que estas plataformas no
+       exponen una tarifa fija por API -- cotizan por vendedor al pagar. -->
+  <section id="viewEnvio" class="view hidden">
+    <div class="container">
+      <div class="page-band">
+        <nav class="breadcrumb"><a href="#/">Inicio</a> &gt; Calculadora de envío</nav>
+        <h1>Calculadora de envío a México</h1>
+        <p class="muted small">Estima el costo de envío internacional de AliExpress, Alibaba, SUNSKY y Geekbuying según el peso y el tamaño del paquete.</p>
+      </div>
+      <div class="panel shipping-calc-panel">
+        <form id="shippingCalcForm" class="shipping-calc-form">
+          <div class="shipping-calc-row">
+            <label>Peso real (kg)
+              <input type="number" id="shipWeightInput" min="0" step="0.01" inputmode="decimal" placeholder="0.50" required>
+            </label>
+          </div>
+          <div class="shipping-calc-row shipping-calc-dims">
+            <label>Largo (cm)
+              <input type="number" id="shipLengthInput" min="0" step="0.1" inputmode="decimal" placeholder="20">
+            </label>
+            <label>Ancho (cm)
+              <input type="number" id="shipWidthInput" min="0" step="0.1" inputmode="decimal" placeholder="15">
+            </label>
+            <label>Alto (cm)
+              <input type="number" id="shipHeightInput" min="0" step="0.1" inputmode="decimal" placeholder="10">
+            </label>
+          </div>
+          <p class="muted small shipping-calc-hint">Las medidas son opcionales, pero paquetes voluminosos y ligeros (como ropa o artículos inflables) suelen cobrarse por peso volumétrico, no por peso real -- agrégalas para una estimación más precisa.</p>
+        </form>
+        <div id="shippingCalcResults" class="shipping-calc-results"></div>
+        <p class="disclaimer" id="shippingCalcDisclaimer"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Política de privacidad -->
+  <section id="viewPrivacy" class="view hidden">
+    <div class="container">
+      <div class="page-band">
+        <nav class="breadcrumb"><a href="#/">Inicio</a> &gt; Política de privacidad</nav>
+        <h1>Política de privacidad</h1>
+        <p class="muted small">Última actualización: <span id="privacyLastUpdated"></span></p>
+      </div>
+      <div class="panel legal-content">
+        <h2>1. Quiénes somos</h2>
+        <p>ComparaMEX (<a href="https://comparamex.com" target="_blank" rel="noopener">comparamex.com</a>) es un comparador de precios independiente enfocado en el mercado mexicano. No vendemos productos directamente: enlazamos a las páginas de las tiendas donde el producto está a la venta. Algunos de esos enlaces son de afiliado: si compras después de seguir uno, ComparaMEX puede recibir una comisión de la tienda, sin costo adicional para ti (ver el aviso de afiliación al pie de cada página).</p>
+
+        <h2>2. Qué datos recopilamos</h2>
+        <ul>
+          <li><strong>Datos de navegación (Google Analytics 4):</strong> páginas visitadas, tiempo en el sitio, dispositivo/navegador aproximado, y clics en los botones "Ver oferta" hacia las tiendas. Estos datos son agregados y no identifican a una persona por nombre.</li>
+          <li><strong>Cuenta (opcional, Firebase Authentication):</strong> si inicias sesión con Google o correo/contraseña, guardamos tu correo, nombre y foto de perfil (si Google los provee) para asociarlos a tus favoritos y reseñas.</li>
+          <li><strong>Favoritos, ubicación elegida y reseñas:</strong> sin sesión iniciada se guardan solo en tu navegador (localStorage). Con sesión iniciada se guardan también en nuestra base de datos (Firebase Firestore, de Google) para que estén disponibles en cualquier dispositivo.</li>
+          <li><strong>Avisos de categoría equivocada:</strong> si usas el botón «¿Está en la categoría equivocada?» de una ficha, guardamos en Firebase Firestore solo el identificador de la ficha, la categoría en que estaba y la que elegiste, con la fecha. No se guarda tu nombre, correo, sesión ni dirección IP, y el aviso no se asocia a ti. Tu navegador recuerda (localStorage) que ya avisaste de esa ficha para no pedírtelo otra vez.</li>
+          <li><strong>Preferencia de cookies:</strong> tu elección en el aviso de cookies se guarda en tu navegador para no volver a preguntarte.</li>
+        </ul>
+        <p>No procesamos pagos ni recopilamos datos de tarjetas de crédito/débito: toda compra ocurre en el sitio de la tienda, fuera de ComparaMEX.</p>
+
+        <h2>3. Cookies y tecnologías similares</h2>
+        <p>Usamos cookies propias (preferencias, sesión) y de terceros (Google Analytics, Google Firebase) para medir el tráfico del sitio y, si iniciaste sesión, mantenerla activa. Puedes aceptar o rechazar las cookies de analítica desde el aviso que aparece en tu primera visita, o cambiar tu elección borrando los datos de este sitio en la configuración de tu navegador. Rechazarlas no te impide usar el comparador; solo desactiva la medición de Google Analytics.</p>
+
+        <h2>4. Con quién compartimos datos</h2>
+        <ul>
+          <li><strong>Google</strong> (Analytics y Firebase), como encargado del tratamiento de los datos de navegación y de cuenta.</li>
+          <li><strong>Admitad</strong>, <strong>Soicos</strong> y otras redes de afiliados, que reciben un clic anónimo (sin datos personales) cuando sigues un enlace de afiliado, para efectos de la comisión.</li>
+          <li><strong>Amazon</strong> (Programa de Afiliados de Amazon México): al seguir un enlace a Amazon, Amazon puede poner cookies en tu navegador para saber que llegaste desde ComparaMEX y atribuir la compra. Esas cookies las controla Amazon, según su propio aviso de privacidad y de cookies.</li>
+          <li>Las tiendas enlazadas (Mercado Libre, Amazon, Elektra, Chedraui, AliExpress, etc.) no reciben ningún dato tuyo de parte de ComparaMEX antes de que hagas clic; a partir de ahí, la relación es directamente entre tú y esa tienda, bajo su propia política de privacidad.</li>
+        </ul>
+        <p>No vendemos tus datos personales a terceros.</p>
+
+        <h2>5. Tus derechos</h2>
+        <p>Si iniciaste sesión, puedes eliminar tu cuenta y los datos asociados (favoritos, reseñas) desde "Mi cuenta", o escribiéndonos a <a href="mailto:contacto@comparamex.com">contacto@comparamex.com</a>. Puedes borrar en cualquier momento los datos guardados localmente (favoritos sin cuenta, preferencia de cookies) desde la configuración de tu navegador.</p>
+
+        <h2>6. Menores de edad</h2>
+        <p>ComparaMEX no está dirigido a menores de 13 años y no recopila conscientemente datos de menores de esa edad.</p>
+
+        <h2>7. Cambios a esta política</h2>
+        <p>Podemos actualizar esta política conforme el sitio evolucione. La fecha de "Última actualización" arriba refleja la versión vigente.</p>
+
+        <h2>8. Contacto</h2>
+        <p>Para dudas sobre esta política o tus datos: <a href="mailto:contacto@comparamex.com">contacto@comparamex.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Términos y condiciones -->
+  <section id="viewTerms" class="view hidden">
+    <div class="container">
+      <div class="page-band">
+        <nav class="breadcrumb"><a href="#/">Inicio</a> &gt; Términos y condiciones</nav>
+        <h1>Términos y condiciones</h1>
+        <p class="muted small">Última actualización: <span id="termsLastUpdated"></span></p>
+      </div>
+      <div class="panel legal-content">
+        <h2>1. Aceptación</h2>
+        <p>Al usar ComparaMEX (<a href="https://comparamex.com" target="_blank" rel="noopener">comparamex.com</a>) aceptas estos términos. Si no estás de acuerdo, por favor no uses el sitio.</p>
+
+        <h2>2. Qué es ComparaMEX</h2>
+        <p>ComparaMEX es un comparador de precios: reúne información de precios publicada por distintas tiendas en línea y la muestra en un solo lugar para facilitar la comparación. <strong>No somos una tienda, no vendemos productos ni procesamos pagos.</strong> Cada botón "Ver oferta" te lleva al sitio real de la tienda, donde ocurre la compra bajo los términos, precios y disponibilidad de esa tienda — no los nuestros.</p>
+
+        <h2>3. Enlaces de afiliado</h2>
+        <p>Algunos enlaces de este sitio hacia las tiendas son de afiliado (a través de redes como Admitad y Soicos, y del Programa de Afiliados de Amazon México). Si compras después de seguir un enlace de afiliado, ComparaMEX puede recibir una comisión de la tienda, sin costo adicional para ti. Esto no influye en qué precio mostramos ni en el orden de la comparación. Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+
+        <h2>4. Exactitud de los precios y la disponibilidad</h2>
+        <p>Nos esforzamos por mantener los precios actualizados (algunos se verifican automáticamente contra la tienda; ver la insignia "Precios verificados en tiempo real" cuando aplica), pero un precio, existencia o promoción puede cambiar en la tienda antes de que la reflejemos. <strong>El precio y la disponibilidad válidos son siempre los que confirma la tienda al momento de comprar</strong>, no los que muestra ComparaMEX.</p>
+
+        <h2>5. Reseñas de usuarios</h2>
+        <p>Las reseñas publicadas por usuarios reflejan la opinión de quien las escribió, no la de ComparaMEX. Nos reservamos el derecho de retirar una reseña que sea spam, ofensiva, falsa o que infrinja derechos de terceros.</p>
+
+        <h2>6. Cuentas de usuario</h2>
+        <p>Iniciar sesión es opcional y solo se requiere para sincronizar favoritos/reseñas entre dispositivos y para que tu reseña se publique con tu nombre. Eres responsable de mantener segura tu cuenta.</p>
+
+        <h2>7. Propiedad intelectual</h2>
+        <p>El diseño, código y textos propios de ComparaMEX son de sus autores. Los nombres, logotipos y fotografías de productos y tiendas de terceros pertenecen a sus respectivos dueños y se usan únicamente con fines informativos de comparación.</p>
+
+        <h2>8. Limitación de responsabilidad</h2>
+        <p>ComparaMEX se ofrece "tal cual", sin garantía de que la información esté siempre libre de errores. No somos responsables de disputas, defectos del producto, tiempos de entrega o cualquier problema que surja de una compra realizada en el sitio de un tercero.</p>
+
+        <h2>9. Cambios a estos términos</h2>
+        <p>Podemos actualizar estos términos conforme el sitio evolucione. La fecha de "Última actualización" arriba refleja la versión vigente.</p>
+
+        <h2>10. Ley aplicable</h2>
+        <p>Estos términos se rigen por las leyes de México.</p>
+
+        <h2>11. Contacto</h2>
+        <p>Para dudas sobre estos términos: <a href="mailto:contacto@comparamex.com">contacto@comparamex.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button id="backToTopBtn" class="back-to-top-btn is-hidden" type="button" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- Guía de uso. Va en un modal y no desplegada en la columna: esa
+     columna mide 120 px y ahí no cabe una explicación de verdad. El cuerpo
+     lo llena GUIA_HTML (js/app.js). -->
+<div id="guiaModal" class="modal-overlay hidden">
+  <div class="modal guia-modal">
+    <div class="modal-head">
+      <h2>Cómo usar ComparaMEX</h2>
+      <button class="modal-close" id="guiaModalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="guia-body" id="guiaModalBody"></div>
+  </div>
+</div>
+
+<div id="mapModal" class="modal-overlay hidden">
+  <div class="modal mx-modal" role="dialog" aria-modal="true" aria-labelledby="mxMapTitulo">
+    <div class="modal-head">
+      <h2 id="mxMapTitulo">Elige tu pueblo</h2>
+      <button class="modal-close" id="mapModalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="mx-map-top">
+      <nav class="mx-miga" id="mxMapMiga" aria-label="Estado elegido"></nav>
+      <div class="mx-map-buscar">
+        <label for="mxMapSearch" class="sr-only">Buscar estado o municipio</label>
+        <input id="mxMapSearch" type="search" placeholder="Busca tu municipio (p. ej. Zapopan)" autocomplete="off">
+        <div class="mx-map-results" id="mxMapResults" hidden></div>
+      </div>
+    </div>
+    <div class="mx-map-wrap" id="mxMapWrap">
+      <svg id="mxMap" role="img" aria-label="Mapa de los estados y municipios de México"></svg>
+      <div class="mx-map-zoom">
+        <button type="button" id="mxZoomIn" aria-label="Acercar">+</button>
+        <button type="button" id="mxZoomOut" aria-label="Alejar">−</button>
+        <button type="button" id="mxZoomFit" aria-label="Ver todo el estado o el país">⤢</button>
+      </div>
+      <div class="mx-map-tip" id="mxMapTip" hidden></div>
+      <p class="mx-map-status" id="mxMapStatus" hidden></p>
+    </div>
+    <p class="mx-map-hint muted small" id="mxMapHint"></p>
+    <div class="mx-map-confirm" id="mxMapConfirm" hidden>
+      <span>Entregar en <strong id="mxMapElegido"></strong></span>
+      <button type="button" class="mx-map-usar" id="mxMapUsar">Usar esta ubicación</button>
+    </div>
+    <p class="muted small mx-map-nota">El tiempo y el costo de envío se estiman desde la zona de reparto más cercana a tu municipio.</p>
+  </div>
+</div>
+
+<!-- Modal "Buscar por especificaciones detalladas" -- reutiliza los MISMOS
+     elementos de los filtros de SPEC_FACETS del panel de la izquierda
+     (los reubica acá adentro mientras está abierto, ver openSpecsModal()
+     en app.js), así que el body queda vacío en el HTML: se llena en JS. -->
+<div id="specsModal" class="modal-overlay hidden">
+  <div class="modal specs-modal">
+    <div class="modal-head">
+      <h2>Buscar por especificaciones detalladas</h2>
+      <!-- Mismo interruptor que las filas de "Compara calidad": acá los
+           filtros ya aceptaban varias opciones, pero nada lo decía. Ver
+           renderSpecsMultiToggle() en js/app.js. -->
+      <button type="button" class="quality-multi" id="specsMultiToggle" aria-pressed="true"
+        title="Con la selección múltiple activada puedes marcar varias opciones del mismo campo y se muestran los productos que cumplen cualquiera de ellas."><span class="quality-multi-box">✓</span>Varios a la vez</button>
+      <button class="modal-close" id="specsModalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="specs-modal-body" id="specsModalBody"></div>
+    <div class="specs-modal-foot">
+      <span id="specsModalCount" class="specs-modal-count"></span>
+      <button type="button" class="buy-btn" id="specsModalApply">Ver resultados</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>ComparaMEX — comparador de precios para México, para que compres sin arrepentimientos (colores inspirados en Mercari). Algunos enlaces de este sitio son de afiliado: si compras a través de ellos, podemos recibir una comisión, sin costo adicional para ti. Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+    <nav class="footer-legal-links">
+      <a href="#/privacidad">Política de privacidad</a>
+      <a href="#/terminos">Términos y condiciones</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="cookieConsent" class="cookie-consent hidden">
+  <div class="cookie-consent-inner">
+    <p>Usamos cookies propias y de Google Analytics para medir el tráfico del sitio. Puedes aceptarlas o rechazarlas; rechazarlas no te impide usar el comparador. Más información en nuestra <a href="#/privacidad">política de privacidad</a>.</p>
+    <div class="cookie-consent-actions">
+      <button type="button" class="buy-btn buy-btn--outline" id="cookieConsentReject">Rechazar</button>
+      <button type="button" class="buy-btn" id="cookieConsentAccept">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/firebase-init.min.js?v=4d4bc145"></script>
+<!-- Barra flotante del comparador: sigue visible al cambiar de vista, por eso
+     vive fuera de <main> y no dentro de la vista de lista. -->
+<div id="compareBar" class="compare-bar hidden">
+  <div class="compare-bar-inner">
+    <div id="compareBarItems" class="compare-bar-items"></div>
+    <div class="compare-bar-actions">
+      <button type="button" id="compareBarClear" class="compare-bar-clear">Limpiar</button>
+      <button type="button" id="compareBarGo" class="compare-bar-go">Comparar</button>
+    </div>
+  </div>
+
+<script src="js/entrada.js" defer></script>
+<script src="js/app.min.js?v=870da8d4"></script>
+</div>
+</body>
+</html>
