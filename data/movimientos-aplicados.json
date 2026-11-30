@@ -36709,5 +36709,134 @@
    "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
    "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 1
   }
+ },
+ {
+  "fecha": "2026-11-29",
+  "origen": "out83.json",
+  "motivo": "Muestra 71 (29-nov)",
+  "grupos": {
+   "Belleza y cuidado personal | Rasuradoras | Salud | Cepillos de dientes eléctricos": 1,
+   "Instrumentos musicales | Percusión | Juguetes | Juguetes educativos": 1,
+   "Cocina y comedor | Vasos y copas | Decoración de hogar y jardín | Figuras y adornos": 1,
+   "Aspiradoras | Verticales y de escoba | Jardín y exterior | Albercas e inflables": 1,
+   "Aspiradoras | Seco y húmedo | Herramientas | Sopladoras": 1,
+   "Libros | Cocina y gastronomía | Papelería y oficina | Cuadernos": 1,
+   "Cámaras de seguridad | Alarmas | Bebés | Monitores de bebé": 1,
+   "Cafeteras | Espresso | Muebles | Aparadores y bufeteros": 1,
+   "Muebles | Burós | Muebles | Mesas para TV y consolas": 1,
+   "Instrumentos musicales | Bajos | Instrumentos musicales | Accesorios de guitarra": 1,
+   "Mascotas | Juguetes para perro | Mascotas | Premios y snacks para mascotas": 1
+  }
+ },
+ {
+  "fecha": "2026-11-29",
+  "origen": "out84.json",
+  "motivo": "Cepillos de dientes eléctricos y accesorios a Salud (29-nov)",
+  "grupos": {
+   "Belleza y cuidado personal | Rasuradoras | Salud | Cepillos de dientes eléctricos": 71,
+   "Juguetes | Bloques de construcción | Salud | Cepillos de dientes eléctricos": 2,
+   "Juguetes | Muñecas | Salud | Cepillos de dientes eléctricos": 1,
+   "Belleza y cuidado personal | Secadoras de cabello | Salud | Cepillos de dientes eléctricos": 3,
+   "Belleza y cuidado personal | Corporales | Salud | Cepillos de dientes eléctricos": 1,
+   "Belleza y cuidado personal | Cuidado personal | Salud | Cepillos de dientes eléctricos": 1,
+   "Cargadores y adaptadores | Base de carga | Salud | Cepillos de dientes eléctricos": 3,
+   "Cargadores y adaptadores | De pared | Salud | Cepillos de dientes eléctricos": 4,
+   "Cargadores y adaptadores | Inalámbrico | Salud | Cepillos de dientes eléctricos": 3,
+   "Electrodomésticos | Refacciones para otros electrodomésticos | Salud | Cepillos de dientes eléctricos": 2,
+   "Belleza y cuidado personal | Cremas faciales | Salud | Cuidado dental": 2,
+   "Cargadores y adaptadores | De pared | Salud | Cuidado dental": 2,
+   "Belleza y cuidado personal | Cuidado personal | Salud | Irrigadores bucales": 1,
+   "Cargadores y adaptadores | Cable | Salud | Irrigadores bucales": 1
+  }
+ },
+ {
+  "fecha": "2026-11-30",
+  "origen": "out85.json",
+  "motivo": "Muestra 72 (30-nov)",
+  "grupos": {
+   "Belleza y cuidado personal | Ceras, geles y fijadores | Autos y motos | Limpieza y cuidado del auto": 1,
+   "Mouse | Con cable | Ropa y accesorios | Gorras y sombreros": 1,
+   "Blancos y ropa de cama | Almohadillas y cojines térmicos | Decoración de hogar y jardín | Cojines": 1,
+   "Mascotas | Platos y tazones para mascotas | Mascotas | Comederos para aves y roedores": 1,
+   "Iluminación | Focos | Iluminación | Decorativa": 1
+  }
+ },
+ {
+  "fecha": "2026-11-30",
+  "origen": "reaplicar_reglas.py",
+  "motivo": "reglas de hoy (clasificador e5444e3549fe7bde) aplicadas al catálogo",
+  "automatico": true,
+  "grupos": {
+   "Autopartes | Cadenas, sprockets y transmisión | Limpieza y hogar | Limpiadores y desinfectantes": 1,
+   "Autopartes | Para autos | Papelería y oficina | Artículos de oficina": 1,
+   "Autopartes | Para autos | Muebles | Mesas de centro": 1,
+   "Autopartes | Para autos | Audífonos | Earbuds para niños": 1
+  }
+ },
+ {
+  "fecha": "2026-11-30",
+  "origen": "reclasificar_hibrido.py",
+  "motivo": "modelo del catálogo + sustantivo + reglas",
+  "automatico": true,
+  "grupos": {
+   "Belleza y cuidado personal | Cuidado personal | Salud | Salud": 1,
+   "Aspiradoras | Seco y húmedo | Herramientas | None": 1,
+   "Equipo comercial | Carros de servicio | Juguetes | None": 1,
+   "Bolsas y mochilas | Mochilas | Juguetes | None": 1
+  }
+ },
+ {
+  "fecha": "2026-11-30",
+  "origen": "auditoria-mov.json",
+  "motivo": "reglas de auditoría (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Celulares | Radios de dos vías": 1,
+   "Autopartes | Para autos | Juguetes | Figuras de acción": 2,
+   "Autopartes | Para autos | Juguetes | Juguetes para exterior": 1,
+   "Autopartes | Para autos | Juguetes | Bloques de construcción": 1,
+   "Autopartes | Para autos | Juguetes | Juguetes educativos": 1,
+   "Autopartes | Para autos | Belleza y cuidado personal | Extensiones de cabello": 25,
+   "Autopartes | Para autos | Belleza y cuidado personal | Masajeadores": 2,
+   "Autopartes | Para autos | Papelería y oficina | Cuadernos": 10,
+   "Autopartes | Para autos | Papelería y oficina | Organización": 1,
+   "Autopartes | Para autos | Instrumentos musicales | Sintetizadores y controladores MIDI": 1,
+   "Autopartes | Para autos | Herramientas | Grifos y monomandos": 12,
+   "Autopartes | Para autos | Herramientas | Seguridad industrial": 2,
+   "Autopartes | Para autos | Herramientas | Regaderas y duchas": 1,
+   "Autopartes | Para autos | Mascotas | Higiene y limpieza": 3,
+   "Autopartes | Para autos | Cocina y comedor | Tarros y frascos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Básculas y medidores": 2,
+   "Autopartes | Para autos | Electrodomésticos | Arroceras y ollas multiusos": 1,
+   "Autopartes | Para autos | Impresoras | Tóner": 1,
+   "Autopartes | Para autos | Televisores | Soportes para TV": 1,
+   "Juguetes | None | Bolsas y mochilas | Mochilas": 1,
+   "Herramientas | Cables y extensiones eléctricas | Herramientas | Material eléctrico": 2,
+   "Mascotas | Disfraces para mascotas | Mascotas | Ropa para mascotas": 1,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Pesca": 17,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Fajas lumbares": 2
+  }
+ },
+ {
+  "fecha": "2026-11-30",
+  "origen": "juez-origen.json",
+  "motivo": "juez de origen (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Juguetes | None": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | None": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | Cremas y bálsamos para afeitar": 2,
+   "Autopartes | Para autos | Muebles | Burós": 1,
+   "Autopartes | Para autos | Ropa y accesorios | None": 1,
+   "Autopartes | Para autos | Ropa y accesorios | Pantalones y jeans": 2,
+   "Autopartes | Para autos | Joyería y bisutería | Lentes oftálmicos y de lectura": 2
+  }
+ },
+ {
+  "fecha": "2026-11-30",
+  "origen": "precio_atipico.py",
+  "motivo": "precio imposible para su subcategoría (vecinos + precio)",
+  "grupos": {
+   "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
+   "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 1
+  }
  }
 ]
