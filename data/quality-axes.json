@@ -2776,15 +2776,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $850",
-      "max": 850
+      "spec": "Hasta $860",
+      "max": 860
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$850 a $2,050",
-      "min": 850,
+      "spec": "$860 a $2,050",
+      "min": 860,
       "max": 2050
      },
      {
@@ -2938,16 +2938,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$340 a $640",
+      "spec": "$340 a $650",
       "min": 340,
-      "max": 640
+      "max": 650
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $640",
-      "min": 640
+      "spec": "Más de $650",
+      "min": 650
      }
     ]
    }
@@ -3656,15 +3656,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $290",
-      "max": 290
+      "spec": "Hasta $300",
+      "max": 300
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$290 a $650",
-      "min": 290,
+      "spec": "$300 a $650",
+      "min": 300,
       "max": 650
      },
      {
@@ -4134,16 +4134,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$420 a $720",
+      "spec": "$420 a $710",
       "min": 420,
-      "max": 720
+      "max": 710
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $720",
-      "min": 720
+      "spec": "Más de $710",
+      "min": 710
      }
     ]
    }
@@ -5011,15 +5011,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $810",
-      "max": 810
+      "spec": "Hasta $800",
+      "max": 800
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$810 a $1,450",
-      "min": 810,
+      "spec": "$800 a $1,450",
+      "min": 800,
       "max": 1450
      },
      {
@@ -5442,23 +5442,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $390",
-      "max": 390
+      "spec": "Hasta $400",
+      "max": 400
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$390 a $730",
-      "min": 390,
-      "max": 730
+      "spec": "$400 a $720",
+      "min": 400,
+      "max": 720
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $730",
-      "min": 730
+      "spec": "Más de $720",
+      "min": 720
      }
     ]
    }
@@ -6019,15 +6019,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $580",
-      "max": 580
+      "spec": "Hasta $590",
+      "max": 590
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$580 a $950",
-      "min": 580,
+      "spec": "$590 a $950",
+      "min": 590,
       "max": 950
      },
      {
@@ -6238,16 +6238,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$530 a $1,000",
+      "spec": "$530 a $990",
       "min": 530,
-      "max": 1000
+      "max": 990
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,000",
-      "min": 1000
+      "spec": "Más de $990",
+      "min": 990
      }
     ]
    }
@@ -6352,15 +6352,6 @@
       "spec": "Unisex",
       "values": [
        "Unisex"
-      ]
-     },
-     {
-      "id": "nina",
-      "name": "Niña",
-      "use": "",
-      "spec": "Niña",
-      "values": [
-       "Niña"
       ]
      }
     ],
@@ -6729,16 +6720,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$190 a $390",
+      "spec": "$190 a $380",
       "min": 190,
-      "max": 390
+      "max": 380
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $390",
-      "min": 390
+      "spec": "Más de $380",
+      "min": 380
      }
     ]
    }
@@ -6864,15 +6855,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $200",
-      "max": 200
+      "spec": "Hasta $190",
+      "max": 190
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$200 a $540",
-      "min": 200,
+      "spec": "$190 a $540",
+      "min": 190,
       "max": 540
      },
      {
@@ -7322,15 +7313,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $890",
-      "max": 890
+      "spec": "Hasta $900",
+      "max": 900
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$890 a $1,550",
-      "min": 890,
+      "spec": "$900 a $1,550",
+      "min": 900,
       "max": 1550
      },
      {
@@ -7388,15 +7379,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $78",
-      "max": 78
+      "spec": "Hasta $75",
+      "max": 75
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$78 a $170",
-      "min": 78,
+      "spec": "$75 a $170",
+      "min": 75,
       "max": 170
      },
      {
@@ -8884,15 +8875,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $220",
-      "max": 220
+      "spec": "Hasta $210",
+      "max": 210
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$220 a $360",
-      "min": 220,
+      "spec": "$210 a $360",
+      "min": 210,
       "max": 360
      },
      {
@@ -10266,23 +10257,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,150",
-      "max": 1150
+      "spec": "Hasta $1,200",
+      "max": 1200
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,150 a $2,200",
-      "min": 1150,
-      "max": 2200
+      "spec": "$1,200 a $2,250",
+      "min": 1200,
+      "max": 2250
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $2,200",
-      "min": 2200
+      "spec": "Más de $2,250",
+      "min": 2250
      }
     ]
    }
@@ -18385,16 +18376,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$560 a $890",
+      "spec": "$560 a $910",
       "min": 560,
-      "max": 890
+      "max": 910
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $890",
-      "min": 890
+      "spec": "Más de $910",
+      "min": 910
      }
     ]
    }
@@ -23744,16 +23735,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$580 a $860",
+      "spec": "$580 a $870",
       "min": 580,
-      "max": 860
+      "max": 870
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $860",
-      "min": 860
+      "spec": "Más de $870",
+      "min": 870
      }
     ]
    }
@@ -24164,23 +24155,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $520",
-      "max": 520
+      "spec": "Hasta $490",
+      "max": 490
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$520 a $1,200",
-      "min": 520,
-      "max": 1200
+      "spec": "$490 a $1,150",
+      "min": 490,
+      "max": 1150
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,200",
-      "min": 1200
+      "spec": "Más de $1,150",
+      "min": 1150
      }
     ]
    }
@@ -24237,16 +24228,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$540 a $890",
+      "spec": "$540 a $880",
       "min": 540,
-      "max": 890
+      "max": 880
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $890",
-      "min": 890
+      "spec": "Más de $880",
+      "min": 880
      }
     ]
    }
@@ -26957,16 +26948,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$460 a $850",
+      "spec": "$460 a $860",
       "min": 460,
-      "max": 850
+      "max": 860
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $850",
-      "min": 850
+      "spec": "Más de $860",
+      "min": 860
      }
     ]
    }
@@ -26992,16 +26983,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$450 a $680",
+      "spec": "$450 a $700",
       "min": 450,
-      "max": 680
+      "max": 700
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $680",
-      "min": 680
+      "spec": "Más de $700",
+      "min": 700
      }
     ]
    }
@@ -27152,16 +27143,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$290 a $480",
+      "spec": "$290 a $490",
       "min": 290,
-      "max": 480
+      "max": 490
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $480",
-      "min": 480
+      "spec": "Más de $490",
+      "min": 490
      }
     ]
    }
@@ -27225,23 +27216,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $470",
-      "max": 470
+      "spec": "Hasta $460",
+      "max": 460
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$470 a $820",
-      "min": 470,
-      "max": 820
+      "spec": "$460 a $840",
+      "min": 460,
+      "max": 840
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $820",
-      "min": 820
+      "spec": "Más de $840",
+      "min": 840
      }
     ]
    }
@@ -27267,16 +27258,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$330 a $530",
+      "spec": "$330 a $540",
       "min": 330,
-      "max": 530
+      "max": 540
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $530",
-      "min": 530
+      "spec": "Más de $540",
+      "min": 540
      }
     ]
    }
@@ -27365,16 +27356,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$340 a $550",
+      "spec": "$340 a $560",
       "min": 340,
-      "max": 550
+      "max": 560
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $550",
-      "min": 550
+      "spec": "Más de $560",
+      "min": 560
      }
     ]
    }
@@ -27393,23 +27384,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $450",
-      "max": 450
+      "spec": "Hasta $460",
+      "max": 460
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$450 a $790",
-      "min": 450,
-      "max": 790
+      "spec": "$460 a $810",
+      "min": 460,
+      "max": 810
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $790",
-      "min": 790
+      "spec": "Más de $810",
+      "min": 810
      }
     ]
    }
@@ -27470,16 +27461,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$490 a $1,300",
+      "spec": "$490 a $1,250",
       "min": 490,
-      "max": 1300
+      "max": 1250
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,300",
-      "min": 1300
+      "spec": "Más de $1,250",
+      "min": 1250
      }
     ]
    }
@@ -27682,16 +27673,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,500 a $5,500",
+      "spec": "$1,500 a $5,450",
       "min": 1500,
-      "max": 5500
+      "max": 5450
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $5,500",
-      "min": 5500
+      "spec": "Más de $5,450",
+      "min": 5450
      }
     ]
    }
@@ -27985,15 +27976,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,800",
-      "max": 1800
+      "spec": "Hasta $1,750",
+      "max": 1750
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,800 a $3,950",
-      "min": 1800,
+      "spec": "$1,750 a $3,950",
+      "min": 1750,
       "max": 3950
      },
      {
@@ -28566,16 +28557,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$420 a $890",
+      "spec": "$420 a $880",
       "min": 420,
-      "max": 890
+      "max": 880
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $890",
-      "min": 890
+      "spec": "Más de $880",
+      "min": 880
      }
     ]
    }
@@ -28842,16 +28833,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$2,250 a $4,350",
+      "spec": "$2,250 a $4,400",
       "min": 2250,
-      "max": 4350
+      "max": 4400
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $4,350",
-      "min": 4350
+      "spec": "Más de $4,400",
+      "min": 4400
      }
     ]
    }
@@ -29708,15 +29699,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,850",
-      "max": 1850
+      "spec": "Hasta $1,900",
+      "max": 1900
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,850 a $3,250",
-      "min": 1850,
+      "spec": "$1,900 a $3,250",
+      "min": 1900,
       "max": 3250
      },
      {
@@ -31987,15 +31978,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $870",
-      "max": 870
+      "spec": "Hasta $840",
+      "max": 840
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$870 a $1,550",
-      "min": 870,
+      "spec": "$840 a $1,550",
+      "min": 840,
       "max": 1550
      },
      {
@@ -33008,16 +32999,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$390 a $880",
+      "spec": "$390 a $890",
       "min": 390,
-      "max": 880
+      "max": 890
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $880",
-      "min": 880
+      "spec": "Más de $890",
+      "min": 890
      }
     ]
    }
@@ -33195,16 +33186,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$480 a $710",
+      "spec": "$480 a $720",
       "min": 480,
-      "max": 710
+      "max": 720
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $710",
-      "min": 710
+      "spec": "Más de $720",
+      "min": 720
      }
     ]
    }
@@ -33538,15 +33529,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $560",
-      "max": 560
+      "spec": "Hasta $550",
+      "max": 550
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$560 a $750",
-      "min": 560,
+      "spec": "$550 a $750",
+      "min": 550,
       "max": 750
      },
      {
@@ -34408,16 +34399,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$630 a $1,350",
+      "spec": "$630 a $1,300",
       "min": 630,
-      "max": 1350
+      "max": 1300
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,350",
-      "min": 1350
+      "spec": "Más de $1,300",
+      "min": 1300
      }
     ]
    }
@@ -35283,16 +35274,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$400 a $850",
+      "spec": "$400 a $860",
       "min": 400,
-      "max": 850
+      "max": 860
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $850",
-      "min": 850
+      "spec": "Más de $860",
+      "min": 860
      }
     ]
    }
@@ -37257,15 +37248,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $530",
-      "max": 530
+      "spec": "Hasta $520",
+      "max": 520
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$530 a $1,050",
-      "min": 530,
+      "spec": "$520 a $1,050",
+      "min": 520,
       "max": 1050
      },
      {
@@ -38065,16 +38056,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$230 a $570",
+      "spec": "$230 a $580",
       "min": 230,
-      "max": 570
+      "max": 580
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $570",
-      "min": 570
+      "spec": "Más de $580",
+      "min": 580
      }
     ]
    }
@@ -38579,15 +38570,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $370",
-      "max": 370
+      "spec": "Hasta $360",
+      "max": 360
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$370 a $850",
-      "min": 370,
+      "spec": "$360 a $850",
+      "min": 360,
       "max": 850
      },
      {
@@ -39108,16 +39099,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$430 a $850",
+      "spec": "$430 a $840",
       "min": 430,
-      "max": 850
+      "max": 840
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $850",
-      "min": 850
+      "spec": "Más de $840",
+      "min": 840
      }
     ]
    }
@@ -39136,15 +39127,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,250",
-      "max": 1250
+      "spec": "Hasta $1,200",
+      "max": 1200
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,250 a $2,250",
-      "min": 1250,
+      "spec": "$1,200 a $2,250",
+      "min": 1200,
       "max": 2250
      },
      {
@@ -39427,15 +39418,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $500",
-      "max": 500
+      "spec": "Hasta $490",
+      "max": 490
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$500 a $1,000",
-      "min": 500,
+      "spec": "$490 a $1,000",
+      "min": 490,
       "max": 1000
      },
      {
@@ -40169,15 +40160,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $480",
-      "max": 480
+      "spec": "Hasta $490",
+      "max": 490
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$480 a $760",
-      "min": 480,
+      "spec": "$490 a $760",
+      "min": 490,
       "max": 760
      },
      {
@@ -40638,15 +40629,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $460",
-      "max": 460
+      "spec": "Hasta $470",
+      "max": 470
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$460 a $910",
-      "min": 460,
+      "spec": "$470 a $910",
+      "min": 470,
       "max": 910
      },
      {
@@ -42162,16 +42153,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$120 a $490",
+      "spec": "$120 a $480",
       "min": 120,
-      "max": 490
+      "max": 480
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $490",
-      "min": 490
+      "spec": "Más de $480",
+      "min": 480
      }
     ]
    }
@@ -42191,23 +42182,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $530",
-      "max": 530
+      "spec": "Hasta $500",
+      "max": 500
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$530 a $1,000",
-      "min": 530,
-      "max": 1000
+      "spec": "$500 a $980",
+      "min": 500,
+      "max": 980
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,000",
-      "min": 1000
+      "spec": "Más de $980",
+      "min": 980
      }
     ]
    }
@@ -43374,15 +43365,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $4,150",
-      "max": 4150
+      "spec": "Hasta $4,100",
+      "max": 4100
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$4,150 a $6,950",
-      "min": 4150,
+      "spec": "$4,100 a $6,950",
+      "min": 4100,
       "max": 6950
      },
      {
@@ -43653,23 +43644,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $3,500",
-      "max": 3500
+      "spec": "Hasta $3,550",
+      "max": 3550
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,500 a $6,400",
-      "min": 3500,
-      "max": 6400
+      "spec": "$3,550 a $6,000",
+      "min": 3550,
+      "max": 6000
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $6,400",
-      "min": 6400
+      "spec": "Más de $6,000",
+      "min": 6000
      }
     ]
    }
@@ -43797,15 +43788,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,400",
-      "max": 1400
+      "spec": "Hasta $1,450",
+      "max": 1450
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,400 a $3,300",
-      "min": 1400,
+      "spec": "$1,450 a $3,300",
+      "min": 1450,
       "max": 3300
      },
      {
@@ -43972,16 +43963,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$490 a $860",
+      "spec": "$490 a $920",
       "min": 490,
-      "max": 860
+      "max": 920
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $860",
-      "min": 860
+      "spec": "Más de $920",
+      "min": 920
      }
     ]
    }
@@ -44147,16 +44138,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$2,000 a $5,550",
+      "spec": "$2,000 a $5,450",
       "min": 2000,
-      "max": 5550
+      "max": 5450
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $5,550",
-      "min": 5550
+      "spec": "Más de $5,450",
+      "min": 5450
      }
     ]
    }
@@ -44475,23 +44466,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $790",
-      "max": 790
+      "spec": "Hasta $800",
+      "max": 800
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$790 a $2,850",
-      "min": 790,
-      "max": 2850
+      "spec": "$800 a $2,800",
+      "min": 800,
+      "max": 2800
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $2,850",
-      "min": 2850
+      "spec": "Más de $2,800",
+      "min": 2800
      }
     ]
    }
@@ -44826,16 +44817,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$370 a $580",
+      "spec": "$370 a $570",
       "min": 370,
-      "max": 580
+      "max": 570
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $580",
-      "min": 580
+      "spec": "Más de $570",
+      "min": 570
      }
     ]
    }
@@ -44924,15 +44915,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,550",
-      "max": 1550
+      "spec": "Hasta $1,600",
+      "max": 1600
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,550 a $5,450",
-      "min": 1550,
+      "spec": "$1,600 a $5,450",
+      "min": 1600,
       "max": 5450
      },
      {
@@ -46718,23 +46709,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $170",
-      "max": 170
+      "spec": "Hasta $160",
+      "max": 160
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$170 a $520",
-      "min": 170,
-      "max": 520
+      "spec": "$160 a $510",
+      "min": 160,
+      "max": 510
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $520",
-      "min": 520
+      "spec": "Más de $510",
+      "min": 510
      }
     ]
    }
@@ -46970,15 +46961,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $790",
-      "max": 790
+      "spec": "Hasta $780",
+      "max": 780
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$790 a $1,500",
-      "min": 790,
+      "spec": "$780 a $1,500",
+      "min": 780,
       "max": 1500
      },
      {
@@ -47068,15 +47059,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $530",
-      "max": 530
+      "spec": "Hasta $540",
+      "max": 540
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$530 a $850",
-      "min": 530,
+      "spec": "$540 a $850",
+      "min": 540,
       "max": 850
      },
      {
@@ -47110,16 +47101,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$820 a $3,700",
+      "spec": "$820 a $3,800",
       "min": 820,
-      "max": 3700
+      "max": 3800
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $3,700",
-      "min": 3700
+      "spec": "Más de $3,800",
+      "min": 3800
      }
     ]
    }
@@ -48128,15 +48119,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $3,950",
-      "max": 3950
+      "spec": "Hasta $3,800",
+      "max": 3800
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,950 a $11,500",
-      "min": 3950,
+      "spec": "$3,800 a $11,500",
+      "min": 3800,
       "max": 11500
      },
      {
@@ -48973,23 +48964,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $670",
-      "max": 670
+      "spec": "Hasta $680",
+      "max": 680
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$670 a $740",
-      "min": 670,
-      "max": 740
+      "spec": "$680 a $730",
+      "min": 680,
+      "max": 730
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $740",
-      "min": 740
+      "spec": "Más de $730",
+      "min": 730
      }
     ]
    }
@@ -49114,23 +49105,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $730",
-      "max": 730
+      "spec": "Hasta $740",
+      "max": 740
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$730 a $850",
-      "min": 730,
-      "max": 850
+      "spec": "$740 a $870",
+      "min": 740,
+      "max": 870
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $850",
-      "min": 850
+      "spec": "Más de $870",
+      "min": 870
      }
     ]
    }
@@ -49149,15 +49140,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $330",
-      "max": 330
+      "spec": "Hasta $350",
+      "max": 350
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$330 a $600",
-      "min": 330,
+      "spec": "$350 a $600",
+      "min": 350,
       "max": 600
      },
      {
@@ -49960,23 +49951,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $190",
-      "max": 190
+      "spec": "Hasta $200",
+      "max": 200
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$190 a $440",
-      "min": 190,
-      "max": 440
+      "spec": "$200 a $420",
+      "min": 200,
+      "max": 420
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $440",
-      "min": 440
+      "spec": "Más de $420",
+      "min": 420
      }
     ]
    }
@@ -49995,23 +49986,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $520",
-      "max": 520
+      "spec": "Hasta $530",
+      "max": 530
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$520 a $1,100",
-      "min": 520,
-      "max": 1100
+      "spec": "$530 a $1,150",
+      "min": 530,
+      "max": 1150
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,100",
-      "min": 1100
+      "spec": "Más de $1,150",
+      "min": 1150
      }
     ]
    }
@@ -51076,16 +51067,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$500 a $810",
+      "spec": "$500 a $790",
       "min": 500,
-      "max": 810
+      "max": 790
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $810",
-      "min": 810
+      "spec": "Más de $790",
+      "min": 790
      }
     ]
    }
@@ -51143,23 +51134,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $780",
-      "max": 780
+      "spec": "Hasta $790",
+      "max": 790
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$780 a $1,400",
-      "min": 780,
-      "max": 1400
+      "spec": "$790 a $1,450",
+      "min": 790,
+      "max": 1450
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,400",
-      "min": 1400
+      "spec": "Más de $1,450",
+      "min": 1450
      }
     ]
    }
@@ -52829,16 +52820,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,000 a $3,950",
+      "spec": "$1,000 a $4,000",
       "min": 1000,
-      "max": 3950
+      "max": 4000
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $3,950",
-      "min": 3950
+      "spec": "Más de $4,000",
+      "min": 4000
      }
     ]
    }
@@ -53340,15 +53331,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $570",
-      "max": 570
+      "spec": "Hasta $580",
+      "max": 580
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$570 a $1,000",
-      "min": 570,
+      "spec": "$580 a $1,000",
+      "min": 580,
       "max": 1000
      },
      {
@@ -55404,15 +55395,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $470",
-      "max": 470
+      "spec": "Hasta $460",
+      "max": 460
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$470 a $750",
-      "min": 470,
+      "spec": "$460 a $750",
+      "min": 460,
       "max": 750
      },
      {
@@ -56099,16 +56090,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$230 a $490",
+      "spec": "$230 a $470",
       "min": 230,
-      "max": 490
+      "max": 470
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $490",
-      "min": 490
+      "spec": "Más de $470",
+      "min": 470
      }
     ]
    }
@@ -56295,15 +56286,6 @@
       "spec": "Piel sintética",
       "values": [
        "Piel sintética"
-      ]
-     },
-     {
-      "id": "poliester",
-      "name": "Poliéster",
-      "use": "",
-      "spec": "Poliéster",
-      "values": [
-       "Poliéster"
       ]
      }
     ],
@@ -57135,15 +57117,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $800",
-      "max": 800
+      "spec": "Hasta $810",
+      "max": 810
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$800 a $1,450",
-      "min": 800,
+      "spec": "$810 a $1,450",
+      "min": 810,
       "max": 1450
      },
      {
@@ -57206,23 +57188,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $590",
-      "max": 590
+      "spec": "Hasta $580",
+      "max": 580
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$590 a $880",
-      "min": 590,
-      "max": 880
+      "spec": "$580 a $870",
+      "min": 580,
+      "max": 870
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $880",
-      "min": 880
+      "spec": "Más de $870",
+      "min": 870
      }
     ]
    }
@@ -58194,16 +58176,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$590 a $1,050",
+      "spec": "$590 a $1,100",
       "min": 590,
-      "max": 1050
+      "max": 1100
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,050",
-      "min": 1050
+      "spec": "Más de $1,100",
+      "min": 1100
      }
     ]
    }
@@ -58389,15 +58371,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $620",
-      "max": 620
+      "spec": "Hasta $670",
+      "max": 670
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$620 a $1,150",
-      "min": 620,
+      "spec": "$670 a $1,150",
+      "min": 670,
       "max": 1150
      },
      {
@@ -58914,15 +58896,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $3,550",
-      "max": 3550
+      "spec": "Hasta $3,650",
+      "max": 3650
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,550 a $14,500",
-      "min": 3550,
+      "spec": "$3,650 a $14,500",
+      "min": 3650,
       "max": 14500
      },
      {
@@ -60238,16 +60220,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,100 a $1,700",
+      "spec": "$1,100 a $1,650",
       "min": 1100,
-      "max": 1700
+      "max": 1650
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,700",
-      "min": 1700
+      "spec": "Más de $1,650",
+      "min": 1650
      }
     ]
    }
@@ -60405,16 +60387,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,750 a $4,200",
+      "spec": "$1,750 a $4,250",
       "min": 1750,
-      "max": 4200
+      "max": 4250
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $4,200",
-      "min": 4200
+      "spec": "Más de $4,250",
+      "min": 4250
      }
     ]
    }
@@ -61657,16 +61639,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,000 a $1,950",
+      "spec": "$1,000 a $2,000",
       "min": 1000,
-      "max": 1950
+      "max": 2000
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,950",
-      "min": 1950
+      "spec": "Más de $2,000",
+      "min": 2000
      }
     ]
    }
@@ -62971,16 +62953,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$290 a $910",
+      "spec": "$290 a $920",
       "min": 290,
-      "max": 910
+      "max": 920
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $910",
-      "min": 910
+      "spec": "Más de $920",
+      "min": 920
      }
     ]
    }
@@ -63565,16 +63547,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,050 a $2,300",
+      "spec": "$1,050 a $2,250",
       "min": 1050,
-      "max": 2300
+      "max": 2250
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $2,300",
-      "min": 2300
+      "spec": "Más de $2,250",
+      "min": 2250
      }
     ]
    }
@@ -64344,16 +64326,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$340 a $600",
+      "spec": "$340 a $580",
       "min": 340,
-      "max": 600
+      "max": 580
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $600",
-      "min": 600
+      "spec": "Más de $580",
+      "min": 580
      }
     ]
    }
@@ -64494,16 +64476,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$5,650 a $10,000",
+      "spec": "$5,650 a $10,500",
       "min": 5650,
-      "max": 10000
+      "max": 10500
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $10,000",
-      "min": 10000
+      "spec": "Más de $10,500",
+      "min": 10500
      }
     ]
    }
@@ -66004,16 +65986,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$610 a $1,150",
+      "spec": "$610 a $1,200",
       "min": 610,
-      "max": 1150
+      "max": 1200
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,150",
-      "min": 1150
+      "spec": "Más de $1,200",
+      "min": 1200
      }
     ]
    }
@@ -66344,16 +66326,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$290 a $680",
+      "spec": "$290 a $710",
       "min": 290,
-      "max": 680
+      "max": 710
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $680",
-      "min": 680
+      "spec": "Más de $710",
+      "min": 710
      }
     ]
    }
@@ -66449,16 +66431,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$340 a $550",
+      "spec": "$340 a $540",
       "min": 340,
-      "max": 550
+      "max": 540
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $550",
-      "min": 550
+      "spec": "Más de $540",
+      "min": 540
      }
     ]
    }
@@ -66484,16 +66466,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$490 a $640",
+      "spec": "$490 a $650",
       "min": 490,
-      "max": 640
+      "max": 650
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $640",
-      "min": 640
+      "spec": "Más de $650",
+      "min": 650
      }
     ]
    }
@@ -66512,15 +66494,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $510",
-      "max": 510
+      "spec": "Hasta $520",
+      "max": 520
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$510 a $720",
-      "min": 510,
+      "spec": "$520 a $720",
+      "min": 520,
       "max": 720
      },
      {
@@ -66593,16 +66575,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$430 a $550",
+      "spec": "$430 a $560",
       "min": 430,
-      "max": 550
+      "max": 560
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $550",
-      "min": 550
+      "spec": "Más de $560",
+      "min": 560
      }
     ]
    }
@@ -66660,23 +66642,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $460",
-      "max": 460
+      "spec": "Hasta $500",
+      "max": 500
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$460 a $590",
-      "min": 460,
-      "max": 590
+      "spec": "$500 a $600",
+      "min": 500,
+      "max": 600
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $590",
-      "min": 590
+      "spec": "Más de $600",
+      "min": 600
      }
     ]
    }
@@ -66702,16 +66684,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$350 a $580",
+      "spec": "$350 a $590",
       "min": 350,
-      "max": 580
+      "max": 590
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $580",
-      "min": 580
+      "spec": "Más de $590",
+      "min": 590
      }
     ]
    }
@@ -66801,23 +66783,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $430",
-      "max": 430
+      "spec": "Hasta $440",
+      "max": 440
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$430 a $650",
-      "min": 430,
-      "max": 650
+      "spec": "$440 a $670",
+      "min": 440,
+      "max": 670
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $650",
-      "min": 650
+      "spec": "Más de $670",
+      "min": 670
      }
     ]
    }
@@ -66878,16 +66860,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$390 a $520",
+      "spec": "$390 a $530",
       "min": 390,
-      "max": 520
+      "max": 530
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $520",
-      "min": 520
+      "spec": "Más de $530",
+      "min": 530
      }
     ]
    }
@@ -66976,15 +66958,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $480",
-      "max": 480
+      "spec": "Hasta $490",
+      "max": 490
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$480 a $720",
-      "min": 480,
+      "spec": "$490 a $720",
+      "min": 490,
       "max": 720
      },
      {
@@ -67088,16 +67070,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$410 a $630",
+      "spec": "$410 a $640",
       "min": 410,
-      "max": 630
+      "max": 640
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $630",
-      "min": 630
+      "spec": "Más de $640",
+      "min": 640
      }
     ]
    }
@@ -67123,16 +67105,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$450 a $770",
+      "spec": "$450 a $750",
       "min": 450,
-      "max": 770
+      "max": 750
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $770",
-      "min": 770
+      "spec": "Más de $750",
+      "min": 750
      }
     ]
    }
@@ -67256,15 +67238,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $410",
-      "max": 410
+      "spec": "Hasta $420",
+      "max": 420
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$410 a $590",
-      "min": 410,
+      "spec": "$420 a $590",
+      "min": 420,
       "max": 590
      },
      {
@@ -67298,16 +67280,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$390 a $520",
+      "spec": "$390 a $540",
       "min": 390,
-      "max": 520
+      "max": 540
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $520",
-      "min": 520
+      "spec": "Más de $540",
+      "min": 540
      }
     ]
    }
@@ -67485,15 +67467,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $670",
-      "max": 670
+      "spec": "Hasta $690",
+      "max": 690
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$670 a $1,450",
-      "min": 670,
+      "spec": "$690 a $1,450",
+      "min": 690,
       "max": 1450
      },
      {
@@ -67748,16 +67730,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,050 a $3,000",
+      "spec": "$1,050 a $3,050",
       "min": 1050,
-      "max": 3000
+      "max": 3050
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $3,000",
-      "min": 3000
+      "spec": "Más de $3,050",
+      "min": 3050
      }
     ]
    }
@@ -67812,15 +67794,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $530",
-      "max": 530
+      "spec": "Hasta $510",
+      "max": 510
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$530 a $820",
-      "min": 530,
+      "spec": "$510 a $820",
+      "min": 510,
       "max": 820
      },
      {
@@ -67960,16 +67942,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,850 a $3,550",
+      "spec": "$1,850 a $3,600",
       "min": 1850,
-      "max": 3550
+      "max": 3600
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $3,550",
-      "min": 3550
+      "spec": "Más de $3,600",
+      "min": 3600
      }
     ]
    }
@@ -68103,15 +68085,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $3,250",
-      "max": 3250
+      "spec": "Hasta $3,200",
+      "max": 3200
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,250 a $5,400",
-      "min": 3250,
+      "spec": "$3,200 a $5,400",
+      "min": 3200,
       "max": 5400
      },
      {
@@ -68173,15 +68155,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $760",
-      "max": 760
+      "spec": "Hasta $730",
+      "max": 730
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$760 a $1,200",
-      "min": 760,
+      "spec": "$730 a $1,200",
+      "min": 730,
       "max": 1200
      },
      {
@@ -68208,15 +68190,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,200",
-      "max": 1200
+      "spec": "Hasta $1,400",
+      "max": 1400
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,200 a $3,500",
-      "min": 1200,
+      "spec": "$1,400 a $3,500",
+      "min": 1400,
       "max": 3500
      },
      {
@@ -68250,16 +68232,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$740 a $1,250",
+      "spec": "$740 a $1,200",
       "min": 740,
-      "max": 1250
+      "max": 1200
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,250",
-      "min": 1250
+      "spec": "Más de $1,200",
+      "min": 1200
      }
     ]
    }
@@ -68410,15 +68392,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $650",
-      "max": 650
+      "spec": "Hasta $660",
+      "max": 660
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$650 a $940",
-      "min": 650,
+      "spec": "$660 a $940",
+      "min": 660,
       "max": 940
      },
      {
@@ -68445,15 +68427,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $480",
-      "max": 480
+      "spec": "Hasta $490",
+      "max": 490
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$480 a $630",
-      "min": 480,
+      "spec": "$490 a $630",
+      "min": 490,
       "max": 630
      },
      {
@@ -69806,16 +69788,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$340 a $760",
+      "spec": "$340 a $750",
       "min": 340,
-      "max": 760
+      "max": 750
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $760",
-      "min": 760
+      "spec": "Más de $750",
+      "min": 750
      }
     ]
    }
@@ -70171,15 +70153,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $250",
-      "max": 250
+      "spec": "Hasta $240",
+      "max": 240
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$250 a $550",
-      "min": 250,
+      "spec": "$240 a $550",
+      "min": 240,
       "max": 550
      },
      {
@@ -70316,16 +70298,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$270 a $480",
+      "spec": "$270 a $490",
       "min": 270,
-      "max": 480
+      "max": 490
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $480",
-      "min": 480
+      "spec": "Más de $490",
+      "min": 490
      }
     ]
    }
@@ -70607,15 +70589,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $480",
-      "max": 480
+      "spec": "Hasta $490",
+      "max": 490
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$480 a $680",
-      "min": 480,
+      "spec": "$490 a $680",
+      "min": 490,
       "max": 680
      },
      {
@@ -70721,15 +70703,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $500",
-      "max": 500
+      "spec": "Hasta $510",
+      "max": 510
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$500 a $810",
-      "min": 500,
+      "spec": "$510 a $810",
+      "min": 510,
       "max": 810
      },
      {
@@ -70842,16 +70824,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$540 a $890",
+      "spec": "$540 a $910",
       "min": 540,
-      "max": 890
+      "max": 910
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $890",
-      "min": 890
+      "spec": "Más de $910",
+      "min": 910
      }
     ]
    }
@@ -72212,16 +72194,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$390 a $730",
+      "spec": "$390 a $740",
       "min": 390,
-      "max": 730
+      "max": 740
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $730",
-      "min": 730
+      "spec": "Más de $740",
+      "min": 740
      }
     ]
    }
@@ -72558,16 +72540,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$430 a $780",
+      "spec": "$430 a $790",
       "min": 430,
-      "max": 780
+      "max": 790
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $780",
-      "min": 780
+      "spec": "Más de $790",
+      "min": 790
      }
     ]
    }
@@ -73385,15 +73367,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $470",
-      "max": 470
+      "spec": "Hasta $480",
+      "max": 480
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$470 a $820",
-      "min": 470,
+      "spec": "$480 a $820",
+      "min": 480,
       "max": 820
      },
      {
@@ -73754,16 +73736,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$740 a $1,350",
+      "spec": "$740 a $1,300",
       "min": 740,
-      "max": 1350
+      "max": 1300
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,350",
-      "min": 1350
+      "spec": "Más de $1,300",
+      "min": 1300
      }
     ]
    }
@@ -73827,15 +73809,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $760",
-      "max": 760
+      "spec": "Hasta $750",
+      "max": 750
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$760 a $2,100",
-      "min": 760,
+      "spec": "$750 a $2,100",
+      "min": 750,
       "max": 2100
      },
      {
@@ -73924,23 +73906,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $700",
-      "max": 700
+      "spec": "Hasta $720",
+      "max": 720
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$700 a $1,800",
-      "min": 700,
-      "max": 1800
+      "spec": "$720 a $1,700",
+      "min": 720,
+      "max": 1700
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,800",
-      "min": 1800
+      "spec": "Más de $1,700",
+      "min": 1700
      }
     ]
    }
@@ -74372,16 +74354,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$11,000 a $18,500",
+      "spec": "$11,000 a $16,500",
       "min": 11000,
-      "max": 18500
+      "max": 16500
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $18,500",
-      "min": 18500
+      "spec": "Más de $16,500",
+      "min": 16500
      }
     ]
    }
@@ -74438,16 +74420,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$2,650 a $9,600",
+      "spec": "$2,650 a $9,700",
       "min": 2650,
-      "max": 9600
+      "max": 9700
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $9,600",
-      "min": 9600
+      "spec": "Más de $9,700",
+      "min": 9700
      }
     ]
    }
@@ -74473,16 +74455,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,400 a $3,100",
+      "spec": "$1,400 a $3,150",
       "min": 1400,
-      "max": 3100
+      "max": 3150
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $3,100",
-      "min": 3100
+      "spec": "Más de $3,150",
+      "min": 3150
      }
     ]
    }
@@ -74528,15 +74510,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $610",
-      "max": 610
+      "spec": "Hasta $620",
+      "max": 620
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$610 a $1,050",
-      "min": 610,
+      "spec": "$620 a $1,050",
+      "min": 620,
       "max": 1050
      },
      {
@@ -75020,16 +75002,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,000 a $2,700",
+      "spec": "$1,000 a $2,200",
       "min": 1000,
-      "max": 2700
+      "max": 2200
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $2,700",
-      "min": 2700
+      "spec": "Más de $2,200",
+      "min": 2200
      }
     ]
    }
@@ -75260,16 +75242,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$540 a $900",
+      "spec": "$540 a $910",
       "min": 540,
-      "max": 900
+      "max": 910
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $900",
-      "min": 900
+      "spec": "Más de $910",
+      "min": 910
      }
     ]
    }
@@ -75648,15 +75630,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $970",
-      "max": 970
+      "spec": "Hasta $980",
+      "max": 980
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$970 a $1,850",
-      "min": 970,
+      "spec": "$980 a $1,850",
+      "min": 980,
       "max": 1850
      },
      {
@@ -75806,16 +75788,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$820 a $1,900",
+      "spec": "$820 a $1,950",
       "min": 820,
-      "max": 1900
+      "max": 1950
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,900",
-      "min": 1900
+      "spec": "Más de $1,950",
+      "min": 1950
      }
     ]
    }
@@ -76108,16 +76090,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,350 a $6,350",
+      "spec": "$3,350 a $6,250",
       "min": 3350,
-      "max": 6350
+      "max": 6250
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $6,350",
-      "min": 6350
+      "spec": "Más de $6,250",
+      "min": 6250
      }
     ]
    }
@@ -76188,16 +76170,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$830 a $2,800",
+      "spec": "$830 a $2,750",
       "min": 830,
-      "max": 2800
+      "max": 2750
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $2,800",
-      "min": 2800
+      "spec": "Más de $2,750",
+      "min": 2750
      }
     ]
    }
@@ -77881,16 +77863,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$330 a $660",
+      "spec": "$330 a $630",
       "min": 330,
-      "max": 660
+      "max": 630
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $660",
-      "min": 660
+      "spec": "Más de $630",
+      "min": 630
      }
     ]
    }
@@ -78130,15 +78112,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $770",
-      "max": 770
+      "spec": "Hasta $760",
+      "max": 760
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$770 a $1,350",
-      "min": 770,
+      "spec": "$760 a $1,350",
+      "min": 760,
       "max": 1350
      },
      {
@@ -78207,16 +78189,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$580 a $1,350",
+      "spec": "$580 a $1,250",
       "min": 580,
-      "max": 1350
+      "max": 1250
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,350",
-      "min": 1350
+      "spec": "Más de $1,250",
+      "min": 1250
      }
     ]
    }
@@ -78959,15 +78941,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $580",
-      "max": 580
+      "spec": "Hasta $590",
+      "max": 590
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$580 a $1,150",
-      "min": 580,
+      "spec": "$590 a $1,150",
+      "min": 590,
       "max": 1150
      },
      {
@@ -79415,15 +79397,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $2,700",
-      "max": 2700
+      "spec": "Hasta $2,650",
+      "max": 2650
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$2,700 a $4,500",
-      "min": 2700,
+      "spec": "$2,650 a $4,500",
+      "min": 2650,
       "max": 4500
      },
      {
@@ -79652,16 +79634,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,300 a $5,750",
+      "spec": "$1,300 a $5,600",
       "min": 1300,
-      "max": 5750
+      "max": 5600
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $5,750",
-      "min": 5750
+      "spec": "Más de $5,600",
+      "min": 5600
      }
     ]
    }
@@ -79780,15 +79762,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $760",
-      "max": 760
+      "spec": "Hasta $770",
+      "max": 770
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$760 a $1,950",
-      "min": 760,
+      "spec": "$770 a $1,950",
+      "min": 770,
       "max": 1950
      },
      {
@@ -79850,15 +79832,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $3,300",
-      "max": 3300
+      "spec": "Hasta $3,350",
+      "max": 3350
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,300 a $7,900",
-      "min": 3300,
+      "spec": "$3,350 a $7,900",
+      "min": 3350,
       "max": 7900
      },
      {
@@ -79927,16 +79909,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$3,200 a $5,950",
+      "spec": "$3,200 a $6,050",
       "min": 3200,
-      "max": 5950
+      "max": 6050
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $5,950",
-      "min": 5950
+      "spec": "Más de $6,050",
+      "min": 6050
      }
     ]
    }
@@ -80274,15 +80256,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $2,500",
-      "max": 2500
+      "spec": "Hasta $2,550",
+      "max": 2550
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$2,500 a $7,700",
-      "min": 2500,
+      "spec": "$2,550 a $7,700",
+      "min": 2550,
       "max": 7700
      },
      {
@@ -81047,23 +81029,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $15,500",
-      "max": 15500
+      "spec": "Hasta $15,000",
+      "max": 15000
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$15,500 a $20,000",
-      "min": 15500,
-      "max": 20000
+      "spec": "$15,000 a $19,500",
+      "min": 15000,
+      "max": 19500
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $20,000",
-      "min": 20000
+      "spec": "Más de $19,500",
+      "min": 19500
      }
     ]
    }
@@ -81154,16 +81136,16 @@
       "id": "mediana",
       "name": "Mediana",
       "use": "Para la familia",
-      "spec": "191 L a 310 L",
+      "spec": "191 L a 300 L",
       "min": 190,
-      "max": 310
+      "max": 300
      },
      {
       "id": "grande",
       "name": "Grande",
       "use": "Reuniones o uso intensivo",
-      "spec": "Más de 310 L",
-      "min": 310
+      "spec": "Más de 300 L",
+      "min": 300
      }
     ],
     "key": "size"
@@ -81249,15 +81231,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,150",
-      "max": 1150
+      "spec": "Hasta $1,200",
+      "max": 1200
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,150 a $4,200",
-      "min": 1150,
+      "spec": "$1,200 a $4,200",
+      "min": 1200,
       "max": 4200
      },
      {
@@ -81704,15 +81686,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $9,150",
-      "max": 9150
+      "spec": "Hasta $9,250",
+      "max": 9250
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$9,150 a $12,000",
-      "min": 9150,
+      "spec": "$9,250 a $12,000",
+      "min": 9250,
       "max": 12000
      },
      {
@@ -82452,23 +82434,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $350",
-      "max": 350
+      "spec": "Hasta $360",
+      "max": 360
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$350 a $640",
-      "min": 350,
-      "max": 640
+      "spec": "$360 a $650",
+      "min": 360,
+      "max": 650
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $640",
-      "min": 640
+      "spec": "Más de $650",
+      "min": 650
      }
     ]
    }
@@ -82767,15 +82749,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $850",
-      "max": 850
+      "spec": "Hasta $860",
+      "max": 860
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$850 a $2,750",
-      "min": 850,
+      "spec": "$860 a $2,750",
+      "min": 860,
       "max": 2750
      },
      {
@@ -83378,16 +83360,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$700 a $1,300",
+      "spec": "$700 a $1,350",
       "min": 700,
-      "max": 1300
+      "max": 1350
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $1,300",
-      "min": 1300
+      "spec": "Más de $1,350",
+      "min": 1350
      }
     ]
    }
@@ -83697,16 +83679,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,150 a $3,600",
+      "spec": "$1,150 a $3,650",
       "min": 1150,
-      "max": 3600
+      "max": 3650
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $3,600",
-      "min": 3600
+      "spec": "Más de $3,650",
+      "min": 3650
      }
     ]
    }
@@ -83795,23 +83777,23 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $380",
-      "max": 380
+      "spec": "Hasta $390",
+      "max": 390
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$380 a $580",
-      "min": 380,
-      "max": 580
+      "spec": "$390 a $590",
+      "min": 390,
+      "max": 590
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $580",
-      "min": 580
+      "spec": "Más de $590",
+      "min": 590
      }
     ]
    }
@@ -83865,15 +83847,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $730",
-      "max": 730
+      "spec": "Hasta $740",
+      "max": 740
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$730 a $2,800",
-      "min": 730,
+      "spec": "$740 a $2,800",
+      "min": 740,
       "max": 2800
      },
      {
@@ -83962,15 +83944,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $1,200",
-      "max": 1200
+      "spec": "Hasta $1,150",
+      "max": 1150
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$1,200 a $3,950",
-      "min": 1200,
+      "spec": "$1,150 a $3,950",
+      "min": 1150,
       "max": 3950
      },
      {
@@ -84442,16 +84424,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$980 a $2,600",
+      "spec": "$980 a $2,650",
       "min": 980,
-      "max": 2600
+      "max": 2650
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $2,600",
-      "min": 2600
+      "spec": "Más de $2,650",
+      "min": 2650
      }
     ]
    }
@@ -84586,16 +84568,16 @@
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$530 a $790",
+      "spec": "$530 a $800",
       "min": 530,
-      "max": 790
+      "max": 800
      },
      {
       "id": "alto",
       "name": "De gama alta",
       "use": "Lo más caro del rango",
-      "spec": "Más de $790",
-      "min": 790
+      "spec": "Más de $800",
+      "min": 800
      }
     ]
    }
@@ -84885,15 +84867,15 @@
       "id": "economico",
       "name": "Económicos",
       "use": "Lo más barato del rango",
-      "spec": "Hasta $6,600",
-      "max": 6600
+      "spec": "Hasta $6,550",
+      "max": 6550
      },
      {
       "id": "intermedio",
       "name": "Intermedios",
       "use": "El precio más común",
-      "spec": "$6,600 a $13,000",
-      "min": 6600,
+      "spec": "$6,550 a $13,000",
+      "min": 6550,
       "max": 13000
      },
      {
