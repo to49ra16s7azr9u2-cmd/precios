@@ -37367,5 +37367,132 @@
    "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
    "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 2
   }
+ },
+ {
+  "fecha": "2026-12-14",
+  "origen": "out97.json",
+  "motivo": "Auditoría 14-dic muestra 83",
+  "grupos": {
+   "Muebles | Sillas de comedor | Salud | Movilidad y apoyo": 1,
+   "Joyería y bisutería | Anillos | Decoración de hogar y jardín | Cuadros y decoración de pared": 1,
+   "Mascotas | Alimento para perro | Mascotas | Juguetes para perro": 1,
+   "Muebles | Camas | Herramientas | Grabado láser": 1,
+   "Herramientas | Brocas | Belleza y cuidado personal | Dispositivos de cuidado facial": 1,
+   "Herramientas | Cerraduras y chapas de puerta | Salud | Movilidad y apoyo": 1,
+   "Joyería y bisutería | Anillos | Joyería y bisutería | Joyeros": 1,
+   "Blancos y ropa de cama | Cortinas para baño | Blancos y ropa de cama | Barras para baño": 1,
+   "Blancos y ropa de cama | Cortinas para baño | Blancos y ropa de cama | Organizadores para baño": 1,
+   "Juguetes | Vehículos de juguete | Juguetes | Juguetes educativos": 1,
+   "Ropa y accesorios | Ropa de niños | Ropa y accesorios | Blusas y tops": 1,
+   "Ropa y accesorios | Gorras y sombreros | Herramientas | Seguridad industrial": 1
+  }
+ },
+ {
+  "fecha": "2026-12-15",
+  "origen": "out98.json",
+  "motivo": "Auditoría 15-dic muestra 84",
+  "grupos": {
+   "Muebles | Sillas plegables y de camping | Juguetes | Trampolines": 1,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Béisbol y softbol": 1,
+   "Herramientas | Plomería | Herramientas | Cintas métricas y flexómetros": 1,
+   "Juegos de mesa | Rompecabezas | Juguetes | Juguetes educativos": 1,
+   "Muebles | Mesas de centro | Muebles | Mesas plegables y multiusos": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Contorno de ojos y labios": 1,
+   "Belleza y cuidado personal | Polvos, rubores y bronceadores | Belleza y cuidado personal | Cuidado personal": 1,
+   "Belleza y cuidado personal | Aceites esenciales y de masaje | Belleza y cuidado personal | Cremas y lociones corporales": 1,
+   "Belleza y cuidado personal | Delineadores de labios | Belleza y cuidado personal | Tintas y labiales líquidos": 1,
+   "Bebés | Sillas de comer y mecedoras | Bebés | Juguetes para bebé": 1,
+   "Juguetes | Maquetas | Juguetes | Vehículos de juguete": 2,
+   "Juguetes | Muñecas | Juguetes | Juguetes educativos": 1
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "origen": "out99.json",
+  "motivo": "Auditoría 16-dic muestra 85",
+  "grupos": {
+   "Papelería y oficina | Escritura | Papelería y oficina | Arte y dibujo": 1,
+   "Muebles | Mesas de centro | Belleza y cuidado personal | Mobiliario para salón": 1,
+   "Herramientas | Plomería | Herramientas | Material eléctrico": 1,
+   "Bolsas y mochilas | Bolsas para mujer | Viajes | Mochilas y bolsas de viaje": 1,
+   "Cocina y comedor | Cubiertos | Herramientas | Construcción": 1,
+   "Joyería y bisutería | Relojes | Papelería y oficina | Artículos de oficina": 1,
+   "Herramientas | Brocas para metal | Herramientas | Cortadores para herramienta eléctrica": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Jabones y geles de baño": 1,
+   "Calzado | Botines | Bebés | Ropa y calzado de bebé": 1,
+   "Tabletas | Tabletas Android | Mascotas | Alimento y premios": 1,
+   "Cocina y comedor | Copas | Belleza y cuidado personal | Cuidado personal": 1,
+   "Bebés | Alimentación y lactancia | Bebés | Baño e higiene del bebé": 1,
+   "Blancos y ropa de cama | Cortinas para baño | Blancos y ropa de cama | Barras para baño": 1,
+   "Belleza y cuidado personal | Cremas faciales | Suplementos | Colágeno": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Depilación": 1,
+   "Juguetes | Figuras de acción | Juguetes | Vehículos de juguete": 1
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "origen": "reaplicar_reglas.py",
+  "motivo": "reglas de hoy (clasificador e5444e3549fe7bde) aplicadas al catálogo",
+  "automatico": true,
+  "grupos": {
+   "Autopartes | Cadenas, sprockets y transmisión | Limpieza y hogar | Limpiadores y desinfectantes": 1,
+   "Autopartes | Para autos | Papelería y oficina | Artículos de oficina": 1,
+   "Autopartes | Para autos | Muebles | Mesas de centro": 1,
+   "Autopartes | Para autos | Audífonos | Earbuds para niños": 1
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "origen": "auditoria-mov.json",
+  "motivo": "reglas de auditoría (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Celulares | Radios de dos vías": 1,
+   "Autopartes | Para autos | Juguetes | Figuras de acción": 2,
+   "Autopartes | Para autos | Juguetes | Juguetes para exterior": 1,
+   "Autopartes | Para autos | Juguetes | Bloques de construcción": 1,
+   "Autopartes | Para autos | Juguetes | Juguetes educativos": 1,
+   "Autopartes | Para autos | Belleza y cuidado personal | Extensiones de cabello": 25,
+   "Autopartes | Para autos | Belleza y cuidado personal | Masajeadores": 2,
+   "Autopartes | Para autos | Papelería y oficina | Cuadernos": 10,
+   "Autopartes | Para autos | Papelería y oficina | Organización": 1,
+   "Autopartes | Para autos | Herramientas | Grifos y monomandos": 12,
+   "Autopartes | Para autos | Herramientas | Seguridad industrial": 2,
+   "Autopartes | Para autos | Herramientas | Regaderas y duchas": 1,
+   "Autopartes | Para autos | Mascotas | Higiene y limpieza": 3,
+   "Autopartes | Para autos | Electrodomésticos | Arroceras y ollas multiusos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Tarros y frascos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Básculas y medidores": 2,
+   "Autopartes | Para autos | Impresoras | Tóner": 1,
+   "Autopartes | Para autos | Instrumentos musicales | Sintetizadores y controladores MIDI": 1,
+   "Autopartes | Para autos | Televisores | Soportes para TV": 1,
+   "Herramientas | Cables y extensiones eléctricas | Herramientas | Material eléctrico": 2,
+   "Mascotas | Disfraces para mascotas | Mascotas | Ropa para mascotas": 1,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Pesca": 17,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Fajas lumbares": 2
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "origen": "juez-origen.json",
+  "motivo": "juez de origen (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Juguetes | None": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | None": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | Cremas y bálsamos para afeitar": 2,
+   "Autopartes | Para autos | Muebles | Burós": 1,
+   "Autopartes | Para autos | Ropa y accesorios | None": 1,
+   "Autopartes | Para autos | Ropa y accesorios | Pantalones y jeans": 2,
+   "Autopartes | Para autos | Joyería y bisutería | Lentes oftálmicos y de lectura": 2
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "origen": "precio_atipico.py",
+  "motivo": "precio imposible para su subcategoría (vecinos + precio)",
+  "grupos": {
+   "Celulares | Android | Juguetes | Juguetes educativos": 1,
+   "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
+   "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 2
+  }
  }
 ]
