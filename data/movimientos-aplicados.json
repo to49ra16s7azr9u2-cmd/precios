@@ -37825,5 +37825,127 @@
    "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
    "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 2
   }
+ },
+ {
+  "fecha": "2026-12-23",
+  "origen": "out106.json",
+  "motivo": "Auditoría 23-dic muestra 92",
+  "grupos": {
+   "Bolsas y mochilas | Mochilas para laptop | Belleza y cuidado personal | Organizadores de maquillaje": 1,
+   "Muebles | Colchones matrimoniales | Belleza y cuidado personal | Masajeadores": 1,
+   "Herramientas | Jardinería | Herramientas | Gas LP": 1,
+   "Herramientas | Medición | Herramientas | Multímetros y probadores": 1,
+   "Herramientas | Juegos de herramientas | Herramientas | Sanitarios y accesorios de baño": 1,
+   "Herramientas | Pinzas y alicates | Herramientas | Herramientas de corte manual": 1,
+   "Blancos y ropa de cama | Edredones | Bebés | Sillas de comer y mecedoras": 1,
+   "Mascotas | Cuevas, iglús y tiendas para mascotas | Deportes y fitness | Campismo": 1,
+   "Cocina y comedor | Contenedores herméticos | Bebés | Alimentación y lactancia": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Primers y fijadores": 1
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "origen": "out107.json",
+  "motivo": "Auditoría 24-dic muestra 93",
+  "grupos": {
+   "Libros | Novela contemporánea | Libros | Hogar, manualidades y mascotas": 1,
+   "Herramientas | Plomería | Herramientas | Mangueras y riego": 1,
+   "Electrodomésticos | Estufas | Electrodomésticos | Refacciones para estufa y horno": 1,
+   "Cocina y comedor | Tarros y frascos | Suplementos | Salud hormonal y sexual": 1,
+   "Herramientas | Brocas | Autopartes | Bujías": 1,
+   "Herramientas | Jardinería | Herramientas | Tuberías y conexiones": 1,
+   "Joyería y bisutería | Dijes y charms | Juguetes | Juguetes antiestrés": 1,
+   "Herramientas | Pinzas y alicates | Salud | Otros aparatos médicos": 1,
+   "Juguetes | Maquetas | Juguetes | Vehículos de juguete": 1,
+   "Ropa y accesorios | Pijamas | Blancos y ropa de cama | Toallas de baño": 1
+  }
+ },
+ {
+  "fecha": "2026-12-25",
+  "origen": "out108.json",
+  "motivo": "Auditoría 25-dic muestra 94",
+  "grupos": {
+   "Papelería y oficina | Papel y sobres | Papelería y oficina | Organización": 1,
+   "Cargadores y adaptadores | De pared | Herramientas | Baterías y cargadores de herramienta": 1,
+   "Electrodomésticos | Pequeños electrodomésticos de cocina | Cocina y comedor | Repostería y moldes": 1,
+   "Muebles | Colchones | Blancos y ropa de cama | Toppers y sobrecolchones": 1,
+   "Cocina y comedor | Tazas | Cocina y comedor | Básculas y medidores": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Ceras, geles y fijadores": 1
+  }
+ },
+ {
+  "fecha": "2026-12-25",
+  "origen": "reaplicar_reglas.py",
+  "motivo": "reglas de hoy (clasificador e5444e3549fe7bde) aplicadas al catálogo",
+  "automatico": true,
+  "grupos": {
+   "Autopartes | Cadenas, sprockets y transmisión | Limpieza y hogar | Limpiadores y desinfectantes": 1,
+   "Autopartes | Para autos | Muebles | Mesas de centro": 1,
+   "Autopartes | Para autos | Papelería y oficina | Artículos de oficina": 1,
+   "Autopartes | Para autos | Audífonos | Earbuds para niños": 1
+  }
+ },
+ {
+  "fecha": "2026-12-25",
+  "origen": "reclasificar_hibrido.py",
+  "motivo": "modelo del catálogo + sustantivo + reglas",
+  "automatico": true,
+  "grupos": {
+   "Salud | Salud | Deportes y fitness | Otros deportes": 1,
+   "Electrodomésticos | Pequeños electrodomésticos de cocina | Cocina y comedor | Repostería y moldes": 3
+  }
+ },
+ {
+  "fecha": "2026-12-25",
+  "origen": "auditoria-mov.json",
+  "motivo": "reglas de auditoría (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Celulares | Radios de dos vías": 1,
+   "Autopartes | Para autos | Mascotas | Higiene y limpieza": 3,
+   "Autopartes | Para autos | Juguetes | Figuras de acción": 2,
+   "Autopartes | Para autos | Juguetes | Juguetes para exterior": 1,
+   "Autopartes | Para autos | Juguetes | Bloques de construcción": 1,
+   "Autopartes | Para autos | Juguetes | Juguetes educativos": 1,
+   "Autopartes | Para autos | Belleza y cuidado personal | Extensiones de cabello": 25,
+   "Autopartes | Para autos | Belleza y cuidado personal | Masajeadores": 2,
+   "Autopartes | Para autos | Papelería y oficina | Cuadernos": 10,
+   "Autopartes | Para autos | Papelería y oficina | Organización": 1,
+   "Autopartes | Para autos | Herramientas | Grifos y monomandos": 12,
+   "Autopartes | Para autos | Herramientas | Seguridad industrial": 2,
+   "Autopartes | Para autos | Herramientas | Regaderas y duchas": 1,
+   "Autopartes | Para autos | Electrodomésticos | Arroceras y ollas multiusos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Tarros y frascos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Básculas y medidores": 2,
+   "Autopartes | Para autos | Impresoras | Tóner": 1,
+   "Autopartes | Para autos | Instrumentos musicales | Sintetizadores y controladores MIDI": 1,
+   "Autopartes | Para autos | Televisores | Soportes para TV": 1,
+   "Mascotas | Disfraces para mascotas | Mascotas | Ropa para mascotas": 1,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Pesca": 17,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Fajas lumbares": 2,
+   "Herramientas | Cables y extensiones eléctricas | Herramientas | Material eléctrico": 2
+  }
+ },
+ {
+  "fecha": "2026-12-25",
+  "origen": "juez-origen.json",
+  "motivo": "juez de origen (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Juguetes | None": 2,
+   "Autopartes | Para autos | Ropa y accesorios | None": 1,
+   "Autopartes | Para autos | Ropa y accesorios | Pantalones y jeans": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | None": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | Cremas y bálsamos para afeitar": 2,
+   "Autopartes | Para autos | Joyería y bisutería | Lentes oftálmicos y de lectura": 2,
+   "Suplementos | None | Mascotas | None": 5
+  }
+ },
+ {
+  "fecha": "2026-12-25",
+  "origen": "precio_atipico.py",
+  "motivo": "precio imposible para su subcategoría (vecinos + precio)",
+  "grupos": {
+   "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
+   "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 2
+  }
  }
 ]
