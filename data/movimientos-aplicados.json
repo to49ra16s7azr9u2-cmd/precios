@@ -37947,5 +37947,149 @@
    "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
    "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 2
   }
+ },
+ {
+  "fecha": "2026-12-26",
+  "origen": "out109.json",
+  "motivo": "Auditoría muestra 95 (26-dic)",
+  "grupos": {
+   "Papelería y oficina | Arte y dibujo | Decoración de hogar y jardín | Cuadros y decoración de pared": 1,
+   "Climatización | Mini enfriadores personales | Climatización | Minisplit": 1,
+   "Cocina y comedor | Platos y bowls | Cocina y comedor | Utensilios de cocina": 1,
+   "Autos y motos | Cascos para moto | Autos y motos | Protectores para moto": 1,
+   "Aspiradoras | Accesorios | Cocina y comedor | Bar y coctelería": 1,
+   "Herramientas | Brocas | Herramientas | Herramientas manuales": 1,
+   "Herramientas | Plomería | Herramientas | Material eléctrico": 1,
+   "Herramientas | Brocas | Herramientas | Hojas y cuchillas de sierra": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Dispositivos de cuidado facial": 1,
+   "Herramientas | Brocas | Herramientas | Niveles": 1,
+   "Juguetes | Maquetas | Juguetes | Vehículos a control remoto": 2,
+   "Juguetes | Maquetas | Juguetes | Figuras de colección a escala": 2,
+   "Muebles | Sillas de comedor | Muebles | Camas": 1,
+   "Muebles | Taburetes y bancos | Muebles | Mesas altas y de bar": 1
+  }
+ },
+ {
+  "fecha": "2026-12-27",
+  "origen": "out110.json",
+  "motivo": "Auditoría muestra 96 (27-dic)",
+  "grupos": {
+   "Papelería y oficina | Arte y dibujo | Decoración de hogar y jardín | Cuadros y decoración de pared": 1,
+   "Joyería y bisutería | Anillos | Joyería y bisutería | Joyeros": 1,
+   "Bolsas y mochilas | Bolsas para mujer | Limpieza y hogar | Bolsas de basura y desechables": 1,
+   "Belleza y cuidado personal | Cremas faciales | Belleza y cuidado personal | Aceites faciales": 1,
+   "Cocina y comedor | Cubiertos | Cocina y comedor | Básculas y medidores": 1,
+   "Electrodomésticos | Calentadores de agua | Electrodomésticos | Arroceras y ollas multiusos": 1,
+   "Herramientas | Brocas | Herramientas | Puntas para atornillar": 1,
+   "Herramientas | Brocas | Herramientas | Sierras de copa y cortacírculos": 1,
+   "Herramientas | Escaleras | Muebles | Muebles de baño": 1,
+   "Mascotas | Ropa para mascotas | Bolsas y mochilas | Carteras y monederos": 1,
+   "Bebés | Juguetes para bebé | Bebés | Baño e higiene del bebé": 1,
+   "Blancos y ropa de cama | Cortinas para baño | Cocina y comedor | Organización de cocina": 1,
+   "Herramientas | Esmeriladoras y pulidoras | Herramientas | Tuberías y conexiones": 1,
+   "Belleza y cuidado personal | Bases de maquillaje | Belleza y cuidado personal | Tintes para cabello": 1,
+   "Juguetes | Maquetas | Juguetes | Vehículos de juguete": 1,
+   "Juguetes | Maquetas | Juguetes | Vehículos a control remoto": 1,
+   "Muebles | Roperos | Muebles | Aparadores y bufeteros": 1,
+   "Muebles | Colchones matrimoniales | Muebles | Accesorios y refacciones para sillas": 1,
+   "Muebles | Cabeceras | Muebles | Camas queen y king": 1
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "origen": "out111.json",
+  "motivo": "Barrido por patrones 28-dic: Brocas, Maquetas, Lienzos",
+  "grupos": {
+   "Papelería y oficina | Arte y dibujo | Decoración de hogar y jardín | Cuadros y decoración de pared": 93,
+   "Herramientas | Brocas | Herramientas | Lijas y accesorios de lijado": 61,
+   "Herramientas | Brocas | Herramientas | Dados, matracas y autocles": 23,
+   "Herramientas | Brocas | Herramientas | Machuelos y tarrajas": 20,
+   "Juguetes | Maquetas | Juguetes | Vehículos de juguete": 69,
+   "Juguetes | Maquetas | Juguetes | Vehículos a control remoto": 60,
+   "Juguetes | Maquetas | Juguetes | Figuras de colección a escala": 96,
+   "Herramientas | Brocas | Herramientas | Hojas y cuchillas de sierra": 144,
+   "Herramientas | Brocas | Herramientas | Cintas métricas y flexómetros": 48,
+   "Herramientas | Brocas | Herramientas | Discos de corte y desbaste": 3,
+   "Herramientas | Brocas | Herramientas | Llaves Allen y Torx": 5,
+   "Herramientas | Brocas | Herramientas | Niveles": 2
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "origen": "reaplicar_reglas.py",
+  "motivo": "reglas de hoy (clasificador e5444e3549fe7bde) aplicadas al catálogo",
+  "automatico": true,
+  "grupos": {
+   "Autopartes | Cadenas, sprockets y transmisión | Limpieza y hogar | Limpiadores y desinfectantes": 1,
+   "Autopartes | Para autos | Muebles | Mesas de centro": 1,
+   "Autopartes | Para autos | Papelería y oficina | Artículos de oficina": 1,
+   "Autopartes | Para autos | Audífonos | Earbuds para niños": 1,
+   "Electrodomésticos | Máquinas de coser | Bolsas y mochilas | Bolsas para mujer": 1
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "origen": "reclasificar_hibrido.py",
+  "motivo": "modelo del catálogo + sustantivo + reglas",
+  "automatico": true,
+  "grupos": {
+   "Mascotas | Ropa para mascotas | Bolsas y mochilas | Carteras y monederos": 1,
+   "Papelería y oficina | Arte y dibujo | Decoración de hogar y jardín | Cuadros y decoración de pared": 1,
+   "Joyería y bisutería | Anillos | Decoración de hogar y jardín | None": 1,
+   "Electrodomésticos | Pequeños electrodomésticos de cocina | Cocina y comedor | Repostería y moldes": 2,
+   "Suplementos | None | Mascotas | None": 2
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "origen": "auditoria-mov.json",
+  "motivo": "reglas de auditoría (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Celulares | Radios de dos vías": 1,
+   "Autopartes | Para autos | Mascotas | Higiene y limpieza": 3,
+   "Autopartes | Para autos | Juguetes | Figuras de acción": 2,
+   "Autopartes | Para autos | Juguetes | Juguetes para exterior": 1,
+   "Autopartes | Para autos | Juguetes | Bloques de construcción": 1,
+   "Autopartes | Para autos | Juguetes | Juguetes educativos": 1,
+   "Autopartes | Para autos | Belleza y cuidado personal | Extensiones de cabello": 25,
+   "Autopartes | Para autos | Belleza y cuidado personal | Masajeadores": 2,
+   "Autopartes | Para autos | Papelería y oficina | Cuadernos": 10,
+   "Autopartes | Para autos | Papelería y oficina | Organización": 1,
+   "Autopartes | Para autos | Herramientas | Grifos y monomandos": 12,
+   "Autopartes | Para autos | Herramientas | Seguridad industrial": 2,
+   "Autopartes | Para autos | Herramientas | Regaderas y duchas": 1,
+   "Autopartes | Para autos | Electrodomésticos | Arroceras y ollas multiusos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Tarros y frascos": 1,
+   "Autopartes | Para autos | Cocina y comedor | Básculas y medidores": 2,
+   "Autopartes | Para autos | Impresoras | Tóner": 1,
+   "Autopartes | Para autos | Instrumentos musicales | Sintetizadores y controladores MIDI": 1,
+   "Autopartes | Para autos | Televisores | Soportes para TV": 1,
+   "Mascotas | Disfraces para mascotas | Mascotas | Ropa para mascotas": 1,
+   "Herramientas | Cables y extensiones eléctricas | Herramientas | Material eléctrico": 2,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Pesca": 17,
+   "Deportes y fitness | Otros deportes | Deportes y fitness | Fajas lumbares": 2
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "origen": "juez-origen.json",
+  "motivo": "juez de origen (automático)",
+  "grupos": {
+   "Autopartes | Para autos | Juguetes | None": 2,
+   "Autopartes | Para autos | Ropa y accesorios | None": 1,
+   "Autopartes | Para autos | Ropa y accesorios | Pantalones y jeans": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | None": 2,
+   "Autopartes | Para autos | Belleza y cuidado personal | Cremas y bálsamos para afeitar": 2,
+   "Autopartes | Para autos | Joyería y bisutería | Lentes oftálmicos y de lectura": 2
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "origen": "precio_atipico.py",
+  "motivo": "precio imposible para su subcategoría (vecinos + precio)",
+  "grupos": {
+   "Joyería y bisutería | Anillos de compromiso | Joyería y bisutería | Anillos": 1,
+   "Joyería y bisutería | Anillos de promesa | Joyería y bisutería | Anillos": 2
+  }
  }
 ]
